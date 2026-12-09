@@ -81,7 +81,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
       <p>WST Fitness Festival · RX Master 35–39 · 89 kg · viernes 11 a domingo 13 de diciembre</p>
     </div>
     <div class="stats">
-      <div class="stat"><div class="big" id="cd">–</div><span id="cdl">para JAWS (vie 10:40)</span></div>
+      <div class="stat"><div class="big" id="cd">–</div><span id="cdl">para JAWS (vie 10:30)</span></div>
       <div class="stat"><div class="big" id="pc">0/0</div><span>tareas listas</span></div>
       <div class="prog"><i id="pb"></i></div>
     </div>
@@ -90,8 +90,8 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 
 <div class="band" style="padding-bottom:0">
   <nav class="wrap days">
-    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:40</span> <span class="tag">Fast &amp; Furious</span> <span class="tag">Fight Club</span></a>
-    <a class="day" href="#sabado"><b>Sábado 12</b><small>WOD 1 por cargar</small><br><span class="tag">WOD 1 · 2:36 p. m.</span></a>
+    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
+    <a class="day" href="#sabado"><b>Sábado 12</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
     <a class="day" href="#domingo"><b>Domingo 13</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
   </nav>
 </div>
@@ -103,7 +103,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod">
       <div>
         <h3>JAWS</h3>
-        <div class="meta">Piscina · time cap 8 min · largo de 25 m</div>
+        <div class="meta">10:30 a. m. · piscina · time cap 8 min · largo de 25 m</div>
         <ul class="mv">
           <li><b>30 cal</b><span>Bike-erg</span></li>
           <li class="sw"><b>100 m</b><span>Nado (4 largos)</span></li>
@@ -120,7 +120,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod" style="margin-top:40px">
       <div>
         <h3>Fast &amp; Furious</h3>
-        <div class="meta">Cancha · time cap 12 min · hora por confirmar</div>
+        <div class="meta">2:36 p. m. · cancha · time cap 12 min</div>
         <ul class="mv">
           <li><b>1 vuelta</b><span>Carrera (350 m)</span></li>
           <li><b>20</b><span>Dumbbell box step-up over</span></li>
@@ -137,7 +137,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod" style="margin-top:40px">
       <div>
         <h3>Fight Club</h3>
-        <div class="meta">Red Bull Arena · time cap 12 min · hora por confirmar</div>
+        <div class="meta">5:06 p. m. · Red Bull Arena · time cap 12 min</div>
         <ul class="mv">
           <li><b>5-4-3</b><span>Rope climbs (4,5 m, la 1.ª de cada serie legless)</span></li>
           <li class="sw"><b>20 cal</b><span>Hurricane, en cada ronda</span></li>
@@ -165,7 +165,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <section class="band" id="sabado">
   <div class="wrap">
     <h2>Sábado 12</h2>
-    <p class="sub">Primer WOD a las 2:36 p. m. La estrategia se agrega cuando llegue la imagen.</p>
+    <p class="sub">Los WODs del sábado se agregan aquí en cuanto los mandes.</p>
     <ul class="sched" id="sat"></ul>
   </div>
 </section>
@@ -177,9 +177,8 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="pend">
       <b>Falta para completar el plan</b>
       <ul>
-        <li>La imagen del WOD 1 del sábado (no llegó) y los demás WODs del sábado</li>
+        <li>Los WODs y horarios del sábado</li>
         <li>Los WODs y horarios del domingo</li>
-        <li>La hora de Fast &amp; Furious y de Fight Club, y si las 2:36 p. m. son de un WOD del viernes o del sábado</li>
         <li>Tu 1RM de clean &amp; jerk y si ya haces rope climbs legless</li>
       </ul>
     </div>
@@ -255,28 +254,29 @@ const STRAT = [
 ];
 
 const FRI = [
-  ['6:45','f1','Despertar: 500 ml de agua con una pizca de sal'],
-  ['7:30','f2','Desayuno, 3 horas antes: unos 120 g de carbos y 30 g de proteína','80 g de avena (en seco) + 2 rebanadas de pan blanco + 1 guineo + 1 cda de miel + 2 huevos enteros y 4 claras. Poca grasa y poca fibra.'],
-  ['8:00','f3','Ir tomando sorbos: unos 500 ml hasta las 9:30'],
-  ['9:40','f4','Snack: 1 guineo mediano o 2 cdas de miel (unos 30 g de carbos)','Café solo si ya lo tomas antes de entrenar'],
-  ['10:00','f5','Calentamiento','5 min de bici suave, movilidad de hombros, 2–3 piques de 10 s, y 1–2 largos suaves si dejan'],
-  ['10:30','f6','Lentes listos, último sorbo de agua, repasar transiciones'],
-  ['10:40','f7','JAWS','Meta: alrededor de 7:35'],
-  ['10:50','f8','Recuperación: 1 scoop de whey + 500 ml de leche con chocolate','Unos 40 g de proteína y 60 g de carbos, dentro de los primeros 30 minutos'],
-  ['13:00','f9','Almuerzo de recarga','180 g de pollo o pescado + 250 g de arroz cocido + vegetales + 1/2 aguacate'],
-  ['16:30','f10','Merienda: yogurt griego + granola + fruta'],
-  ['19:30','f11','Cena con carbos para el sábado','180 g de proteína magra + 250 g de papa o arroz + ensalada. Nada frito ni nuevo.'],
-  ['22:00','f12','A dormir: 8 horas antes del sábado']
+  ['6:30','f1','Despertar: 500 ml de agua con una pizca de sal'],
+  ['7:15','f2','Desayuno: unos 120 g de carbos y 30 g de proteína','80 g de avena (en seco) + 2 rebanadas de pan blanco + 1 guineo + 1 cda de miel + 2 huevos enteros y 4 claras. Poca grasa y poca fibra.'],
+  ['7:30','f3','Ir tomando sorbos: unos 500 ml hasta las 9:15'],
+  ['9:30','f4','Snack: 1 guineo mediano o 2 cdas de miel (unos 30 g de carbos)','Café solo si ya lo tomas antes de entrenar'],
+  ['9:50','f5','Calentamiento JAWS','5 min de bici suave, movilidad de hombros, 2–3 piques de 10 s, y 1–2 largos suaves si dejan'],
+  ['10:20','f6','Lentes listos, último sorbo de agua, repasar transiciones'],
+  ['10:30','f7','JAWS','Meta: alrededor de 7:35'],
+  ['10:40','f8','Recuperación: 1 scoop de whey + 500 ml de leche con chocolate','Unos 40 g de proteína y 60 g de carbos'],
+  ['11:45','f9','Almuerzo, casi 3 horas antes de Fast & Furious','150 g de pollo + 250 g de arroz blanco cocido + poca verdura. Poca grasa y poca fibra.'],
+  ['13:00','f10','500 ml de agua con electrolitos'],
+  ['13:45','f11','Snack: 1 guineo o 2 cdas de miel'],
+  ['14:00','f12','Calentamiento Fast & Furious','5 min de trote suave, movilidad de cadera y tobillo, 2 × 5 step-ups con las mancuernas y 2 aceleraciones de 50 m'],
+  ['14:36','f13','Fast & Furious','Meta: alrededor de 9:30'],
+  ['14:50','f14','Recuperación rápida: 1 scoop de whey + 1 guineo + 500 ml de bebida deportiva','Hay solo 2 horas y media hasta Fight Club'],
+  ['15:30','f15','Comida ligera: 2 rebanadas de pan blanco con miel + 60 g de pavo','Nada pesado: viene la barra de 102 kg'],
+  ['16:15','f16','Snack: 2 cdas de miel o 1 gel','Café solo si ya lo tomas antes de entrenar'],
+  ['16:30','f17','Calentamiento Fight Club','Clean & jerk subiendo: barra, 60, 75, 85 y 95 kg en singles. 1 subida de cuerda normal y 1 legless corta. 30 s de bici.'],
+  ['17:06','f18','Fight Club','Meta: terminar sin fallar reps'],
+  ['17:20','f19','Recuperación: 1 scoop de whey + 500 ml de leche con chocolate'],
+  ['19:30','f20','Cena de recarga para el sábado','180 g de proteína magra + 300 g de arroz o papa + ensalada. Nada frito ni nuevo.'],
+  ['22:00','f21','A dormir: 8 horas']
 ];
-const SAT = [
-  ['8:00','a1','Desayuno normal y completo','80 g de avena + 3 huevos + 1 fruta + 2 rebanadas de pan'],
-  ['8:00','a2','Hidratación: 2 a 2.5 L durante el día, con electrolitos'],
-  ['11:30','a3','Almuerzo, 3 horas antes','150 g de pollo + 200 g de arroz blanco + poco vegetal. Poca grasa.'],
-  ['13:45','a4','Snack: 1 guineo o 2 cdas de miel'],
-  ['14:00','a5','Calentamiento específico del WOD','Se ajusta cuando cargue el WOD'],
-  ['14:36','a6','WOD 1 del sábado','Estrategia en cuanto mandes la imagen'],
-  ['15:00','a7','Recuperación: 1 scoop de whey + guineo o leche con chocolate']
-];
+const SAT = [];
 
 const PREP = [
   {h:'Miércoles 9 · WOD 3 del viernes', items:[
@@ -319,7 +319,7 @@ document.getElementById('strat').innerHTML = boxes(STRAT);
 document.getElementById('strat2').innerHTML = boxes(STRAT2);
 document.getElementById('strat3').innerHTML = boxes(STRAT3);
 document.getElementById('prep').innerHTML = boxes(PREP);
-const sched = L => L.map(([tm,id,t,sm]) => `<li class="${id==='f7'||id==='a6'?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
+const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
 document.getElementById('sat').innerHTML = sched(SAT);
 
@@ -339,7 +339,7 @@ all.forEach(l => l.querySelector('input').addEventListener('change', e => {
 render();
 
 function tick(){
-  const target = new Date(2026,11,11,10,40), d = target - new Date();
+  const target = new Date(2026,11,11,10,30), d = target - new Date();
   const el = document.getElementById('cd'), lb = document.getElementById('cdl');
   if (d <= 0) { el.textContent = '¡Hoy!'; lb.textContent = 'a competir'; return; }
   const h = Math.floor(d/3600000);
