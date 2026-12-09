@@ -48,9 +48,9 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 .srow .lab em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;white-space:nowrap}
 .bar{position:relative;display:flex;height:44px;border-radius:6px;overflow:visible}
 .bar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap}
-.bar .b{background:var(--bike);color:var(--bg)}.bar .s{background:var(--pool)}.bar .t{background:var(--mut)}
+.bar .b{background:var(--bike);color:var(--bg)}.bar .s{background:var(--pool)}.bar .t{background:var(--mut)}.bar .r{background:var(--or);color:#1b0d03}.bar .u{background:var(--bike);color:var(--bg)}
 .cap{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--or)}
-.cap::after{content:"Time cap 8:00";position:absolute;top:-22px;left:-40px;font-size:13px;font-weight:600;color:var(--or2);white-space:nowrap}
+.cap::after{content:attr(data-l);position:absolute;top:-22px;left:-40px;font-size:13px;font-weight:600;color:var(--or2);white-space:nowrap}
 .over{color:var(--or2)}.under{color:var(--ok)}
 .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -90,7 +90,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 
 <div class="band" style="padding-bottom:0">
   <nav class="wrap days">
-    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina</small><br><span class="tag">JAWS · 10:40</span></a>
+    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina</small><br><span class="tag">JAWS · 10:40</span> <span class="tag">Fast &amp; Furious</span></a>
     <a class="day" href="#sabado"><b>Sábado 12</b><small>WOD 1 por cargar</small><br><span class="tag">WOD 1 · 2:36 p. m.</span></a>
     <a class="day" href="#domingo"><b>Domingo 13</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
   </nav>
@@ -98,8 +98,8 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 
 <section class="band" id="viernes">
   <div class="wrap">
-    <h2>Viernes 11 · JAWS</h2>
-    <p class="sub">Este WOD se gana en el agua y en las transiciones, no en la bici.</p>
+    <h2>Viernes 11 · JAWS y Fast &amp; Furious</h2>
+    <p class="sub">JAWS se gana en el agua y en las transiciones. Fast &amp; Furious se gana corriendo.</p>
     <div class="wod">
       <div>
         <h3>JAWS</h3>
@@ -116,6 +116,23 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     </div>
 
     <div class="cols" id="strat"></div>
+
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Fast &amp; Furious</h3>
+        <div class="meta">Cancha · time cap 12 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>1 vuelta</b><span>Carrera (350 m)</span></li>
+          <li><b>20</b><span>Dumbbell box step-up over</span></li>
+          <li><b>2 vueltas</b><span>Carrera (700 m)</span></li>
+          <li><b>20</b><span>Dumbbell box step-up over</span></li>
+          <li><b>1 vuelta</b><span>Carrera (350 m)</span></li>
+        </ul>
+        <div class="meta">Mancuernas 2 × 25 kg · cajón de 50 cm · 1.400 m de carrera en total. Tu prueba: <b>10:10</b>. Los parciales de la prueba son estimados.</div>
+      </div>
+      <div class="split" id="split2"></div>
+    </div>
+    <div class="cols" id="strat2"></div>
 
     <h3 style="font-size:30px;margin:34px 0 6px">Viernes completo</h3>
     <ul class="sched" id="fri"></ul>
@@ -148,7 +165,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
         <li>La imagen del WOD 1 del sábado (no llegó) y los demás WODs del sábado</li>
         <li>Si la máquina es una BikeErg de Concept2 o una bici de aire</li>
         <li>Los WODs y horarios del domingo</li>
-        <li>Si hay un segundo WOD el viernes</li>
+        <li>La hora de Fast &amp; Furious, y si el WOD de las 2:36 p. m. es este o uno del sábado</li>
       </ul>
     </div>
     <p class="note" id="sync"></p>
@@ -161,7 +178,26 @@ const SPLITS = [
   {name:'Si nadas como en la prueba', segs:[['b',80,'Bici'],['t',10,''],['s',150,'Nado'],['t',10,''],['b',80,'Bici'],['t',10,''],['s',150,'Nado']]},
   {name:'Meta del viernes', segs:[['b',85,'Bici'],['t',8,''],['s',130,'Nado'],['t',8,''],['b',85,'Bici'],['t',9,''],['s',130,'Nado']]}
 ];
-const SCALE = 540, CAP = 480;
+const SPLITS2 = [
+  {name:'Tu prueba (estimado)', segs:[['r',100,'Correr'],['t',10,''],['u',75,'Step'],['t',10,''],['r',210,'Correr'],['t',10,''],['u',85,'Step'],['t',10,''],['r',100,'Correr']]},
+  {name:'Meta del viernes', segs:[['r',98,'Correr'],['t',7,''],['u',68,'Step'],['t',7,''],['r',205,'Correr'],['t',7,''],['u',75,'Step'],['t',7,''],['r',96,'Correr']]}
+];
+const STRAT2 = [
+  {h:'Carrera: el 70% del WOD', items:[
+    ['r1','Primera vuelta controlada, unos 1:38','Ritmo de 4:40 por km. Si sales a fondo, lo pagas en las 2 vueltas.'],
+    ['r2','Las 2 vueltas del medio a ritmo constante','Aquí se gana o se pierde el WOD'],
+    ['r3','Al salir de los step-ups: pasos cortos y rápidos los primeros 50 m','Para soltar los cuádriceps'],
+    ['r4','Última vuelta a fondo']]},
+  {h:'Step-up over', items:[
+    ['u1','No soltar las mancuernas: 20 seguidos o 10 y 10','Si descansas, que sea de pie con las mancuernas en la mano'],
+    ['u2','Alternar pierna y empujar con el talón'],
+    ['u3','Bajar rápido pero controlado del otro lado'],
+    ['u4','Confirmar el estándar con los jueces','Si piden extensión completa arriba o no']]},
+  {h:'Agarre y transición', items:[
+    ['g1','Mancuernas paralelas al cajón, listas para agarrar'],
+    ['g2','Tiza en las manos antes de cada bloque de step-ups'],
+    ['g3','Brazos como ganchos, hombros atrás: no apretar de más']]}
+];
 const fmt = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 const STRAT = [
@@ -229,12 +265,17 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const chk = (id,t,sm) => `<label class="chk" data-id="${id}"><input type="checkbox" id="c-${id}"><span>${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</span></label>`;
 const boxes = list => list.map(g => `<div class="box"><h4>${esc(g.h)}</h4>${g.items.map(i=>chk(...i)).join('')}</div>`).join('');
 
-document.getElementById('split').innerHTML = SPLITS.map(r => {
-  const tot = r.segs.reduce((a,s)=>a+s[1],0);
-  return `<div class="srow"><div class="lab"><span>${esc(r.name)}</span><em class="${tot>CAP?'over':'under'}">${fmt(tot)}</em></div>
-  <div class="bar">${r.segs.map(s=>`<div class="${s[0]}" style="width:${s[1]/SCALE*100}%">${s[2]?esc(s[2])+' '+fmt(s[1]):''}</div>`).join('')}<span class="cap" style="left:${CAP/SCALE*100}%"></span></div></div>`;
-}).join('') + `<div class="key"><span><i style="background:var(--bike)"></i>Bici</span><span><i style="background:var(--pool)"></i>Nado</span><span><i style="background:var(--mut)"></i>Transición</span></div>`;
+function drawSplit(id, rows, CAP, SCALE, key){
+  document.getElementById(id).innerHTML = rows.map(r => {
+    const tot = r.segs.reduce((a,s)=>a+s[1],0);
+    return `<div class="srow"><div class="lab"><span>${esc(r.name)}</span><em class="${tot>CAP?'over':'under'}">${fmt(tot)}</em></div>
+    <div class="bar">${r.segs.map(s=>`<div class="${s[0]}" style="width:${s[1]/SCALE*100}%">${s[2]?esc(s[2])+' '+fmt(s[1]):''}</div>`).join('')}<span class="cap" data-l="Time cap ${fmt(CAP)}" style="left:${CAP/SCALE*100}%"></span></div></div>`;
+  }).join('') + `<div class="key">${key.map(([c,l])=>`<span><i style="background:var(--${c})"></i>${l}</span>`).join('')}</div>`;
+}
+drawSplit('split', SPLITS, 480, 540, [['bike','Bici'],['pool','Nado'],['mut','Transición']]);
+drawSplit('split2', SPLITS2, 720, 780, [['or','Carrera'],['bike','Step-ups'],['mut','Transición']]);
 document.getElementById('strat').innerHTML = boxes(STRAT);
+document.getElementById('strat2').innerHTML = boxes(STRAT2);
 document.getElementById('prep').innerHTML = boxes(PREP);
 const sched = L => L.map(([tm,id,t,sm]) => `<li class="${id==='f7'||id==='a6'?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
