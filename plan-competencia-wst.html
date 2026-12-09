@@ -90,7 +90,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 
 <div class="band" style="padding-bottom:0">
   <nav class="wrap days">
-    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina</small><br><span class="tag">JAWS · 10:40</span> <span class="tag">Fast &amp; Furious</span></a>
+    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:40</span> <span class="tag">Fast &amp; Furious</span> <span class="tag">Fight Club</span></a>
     <a class="day" href="#sabado"><b>Sábado 12</b><small>WOD 1 por cargar</small><br><span class="tag">WOD 1 · 2:36 p. m.</span></a>
     <a class="day" href="#domingo"><b>Domingo 13</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
   </nav>
@@ -98,8 +98,8 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 
 <section class="band" id="viernes">
   <div class="wrap">
-    <h2>Viernes 11 · JAWS y Fast &amp; Furious</h2>
-    <p class="sub">JAWS se gana en el agua y en las transiciones. Fast &amp; Furious se gana corriendo.</p>
+    <h2>Viernes 11 · 3 WODs</h2>
+    <p class="sub">JAWS se gana en el agua. Fast &amp; Furious se gana corriendo. Fight Club se gana sin fallar reps.</p>
     <div class="wod">
       <div>
         <h3>JAWS</h3>
@@ -134,6 +134,21 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     </div>
     <div class="cols" id="strat2"></div>
 
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Fight Club</h3>
+        <div class="meta">Red Bull Arena · time cap 12 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>5-4-3</b><span>Rope climbs (4,5 m, la 1.ª de cada serie legless)</span></li>
+          <li class="sw"><b>20 cal</b><span>Hurricane, en cada ronda</span></li>
+          <li><b>5-4-3</b><span>Clean &amp; jerk a 225 lb (102 kg)</span></li>
+        </ul>
+        <div class="meta">3 rondas: cuerda, bici y barra. 12 subidas (3 legless), 60 calorías y 12 clean &amp; jerk pesados. El plan de tiempos es una estimación hasta que tengas tus parciales de hoy.</div>
+      </div>
+      <div class="split" id="split3"></div>
+    </div>
+    <div class="cols" id="strat3"></div>
+
     <h3 style="font-size:30px;margin:34px 0 6px">Viernes completo</h3>
     <ul class="sched" id="fri"></ul>
   </div>
@@ -164,7 +179,8 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
       <ul>
         <li>La imagen del WOD 1 del sábado (no llegó) y los demás WODs del sábado</li>
         <li>Los WODs y horarios del domingo</li>
-        <li>La hora de Fast &amp; Furious, y si el WOD de las 2:36 p. m. es este o uno del sábado</li>
+        <li>La hora de Fast &amp; Furious y de Fight Club, y si las 2:36 p. m. son de un WOD del viernes o del sábado</li>
+        <li>Tu 1RM de clean &amp; jerk y si ya haces rope climbs legless</li>
       </ul>
     </div>
     <p class="note" id="sync"></p>
@@ -180,6 +196,26 @@ const SPLITS = [
 const SPLITS2 = [
   {name:'Tu prueba (estimado)', segs:[['r',100,'Correr'],['t',10,''],['u',75,'Step'],['t',10,''],['r',210,'Correr'],['t',10,''],['u',85,'Step'],['t',10,''],['r',100,'Correr']]},
   {name:'Meta del viernes', segs:[['r',98,'Correr'],['t',7,''],['u',68,'Step'],['t',7,''],['r',205,'Correr'],['t',7,''],['u',75,'Step'],['t',7,''],['r',96,'Correr']]}
+];
+const SPLITS3 = [
+  {name:'Plan estimado', segs:[['u',100,'Cuerda'],['t',5,''],['s',55,'Bici'],['t',5,''],['r',90,'C&J'],['t',5,''],['u',85,'Cuerda'],['t',5,''],['s',55,'Bici'],['t',5,''],['r',75,'C&J'],['t',5,''],['u',70,'Cuerda'],['t',5,''],['s',58,'Bici'],['t',5,''],['r',60,'C&J']]}
+];
+const STRAT3 = [
+  {h:'Cuerda: cuidar el agarre', items:[
+    ['c1','La legless primero, fresco: tirones largos, pocos agarres','Es la rep más cara de cada serie'],
+    ['c2','El resto con J-hook o S-wrap: 3–4 tirones hasta arriba'],
+    ['c3','Bajar mano sobre mano, nunca deslizándote','Deslizar quema las manos y vacía el agarre'],
+    ['c4','Sacudir los antebrazos camino a la bici']]},
+  {h:'Hurricane: recuperar', items:[
+    ['h1','Más piernas que brazos, agarre suave','Los antebrazos descansan antes de la barra'],
+    ['h2','Ritmo constante, sin piques'],
+    ['h3','Últimas 3 calorías: respirar profundo y pensar en el setup de la barra']]},
+  {h:'Clean & jerk a 102 kg', items:[
+    ['j1','Singles: soltar desde arriba con control'],
+    ['j2','3 respiraciones y de vuelta a la barra','Nunca más de 10–15 s entre reps'],
+    ['j3','Cero reps fallidas','Un fallo cuesta más que 10 s de descanso'],
+    ['j4','Mismo setup cada rep: pies, agarre gancho, espalda firme'],
+    ['j5','Jerk con la técnica que más dominas']]}
 ];
 const STRAT2 = [
   {h:'Carrera: el 70% del WOD', items:[
@@ -278,8 +314,10 @@ function drawSplit(id, rows, CAP, SCALE, key){
 }
 drawSplit('split', SPLITS, 480, 540, [['bike','Bici'],['pool','Nado'],['mut','Transición']]);
 drawSplit('split2', SPLITS2, 720, 780, [['or','Carrera'],['bike','Step-ups'],['mut','Transición']]);
+drawSplit('split3', SPLITS3, 720, 780, [['bike','Cuerda'],['pool','Hurricane'],['or','Clean & jerk'],['mut','Transición']]);
 document.getElementById('strat').innerHTML = boxes(STRAT);
 document.getElementById('strat2').innerHTML = boxes(STRAT2);
+document.getElementById('strat3').innerHTML = boxes(STRAT3);
 document.getElementById('prep').innerHTML = boxes(PREP);
 const sched = L => L.map(([tm,id,t,sm]) => `<li class="${id==='f7'||id==='a6'?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
