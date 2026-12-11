@@ -1,0 +1,512 @@
+<title>Plan WST 2026</title>
+<meta name="claude:search" content="Plan de competencia de CrossFit para tres días: cronograma por día con horas, estrategia por WOD con barra de tiempos contra el time cap, y listas para marcar. Funciona como hoja de ruta o checklist del atleta, en naranja con acentos azul piscina.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, athlete's own race-day sheet
+   IDEA a competition heat sheet / race bib: big times, numbered events, ticks
+   PICTURE JAWS split bar: projected test pace vs target, against the 8:00 cap
+   COLOUR fire orange ground band, near-black ink, pool blue for swim, white
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT orange band with title + countdown + progress; day strip; then each day as hanging-time list; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#1b1410,#f5ede6);--mut:light-dark(#6b5f57,#b3a79e);--line:light-dark(#eadfd6,#3a2f28);--panel:light-dark(#fff4ec,#1f1813);--or:#ff5a00;--or2:light-dark(#c74400,#ff8a45);--pool:light-dark(#0083b8,#3fb8ea);--bike:light-dark(#2b2320,#e9dfd6);--ok:light-dark(#0b8a4a,#3ed08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--or);color:#1b0d03;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+.hero p{margin:.4rem 0 0;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#1b0d03;color:#fff;border-radius:10px;padding:12px 14px}
+.stat .big{font-size:clamp(30px,5vw,42px);font-weight:800;color:#ffb47f;white-space:nowrap}
+.stat span{font-size:13px;color:#f3d9c6}
+.prog{grid-column:1/-1;height:10px;background:#7a2b00;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-8px}
+.day{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+.day b{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:800;display:block}
+.day small{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;margin-top:6px;background:var(--or);color:#1b0d03}
+.tag.wait{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.wod{border:2px solid var(--or);border-radius:14px;padding:clamp(16px,3vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+.wod h3{font-size:40px;font-weight:800;color:var(--or2)}
+.mv{list-style:none;padding:0;margin:10px 0}
+.mv li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mv b{font-family:"Barlow Condensed",sans-serif;font-size:22px;min-width:4.2em;white-space:nowrap}
+.mv .sw b{color:var(--pool)}
+.meta{font-size:14px;color:var(--mut)}
+.split{margin-top:6px}
+.srow{margin-bottom:18px}
+.srow .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:6px}
+.srow .lab em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;white-space:nowrap}
+.bar{position:relative;display:flex;height:44px;border-radius:6px;overflow:visible}
+.bar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap}
+.bar .b{background:var(--bike);color:var(--bg)}.bar .s{background:var(--pool)}.bar .t{background:var(--mut)}.bar .r{background:var(--or);color:#1b0d03}.bar .u{background:var(--bike);color:var(--bg)}.bar .k{background:var(--ok)}
+.cap{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--or)}
+.cap::after{content:attr(data-l);position:absolute;top:-22px;left:-40px;font-size:13px;font-weight:600;color:var(--or2);white-space:nowrap}
+.over{color:var(--or2)}.under{color:var(--ok)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.box{background:var(--panel);border-radius:12px;padding:16px}
+.box h4{margin:0 0 8px;font-size:17px}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sched .tm{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;white-space:nowrap;line-height:1.1}
+.sched li.key-ev .tm{color:var(--or2)}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok);cursor:pointer}
+.chk span{flex:1}
+.chk small{display:block;color:var(--mut);font-size:14px}
+.chk.done>span{text-decoration:line-through;text-decoration-color:var(--mut);opacity:.6}
+.pend{border:1px dashed var(--mut);border-radius:12px;padding:16px 18px}
+.pend li{margin:4px 0}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+#sync{font-size:13px}
+@media(max-width:820px){.wod{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.bar div{font-size:11px}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Plan WST 2026</h1>
+      <p>WST Fitness Festival · RX Master 35–39 · 89 kg · viernes 11 a domingo 13 de diciembre</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big" id="cd">–</div><span id="cdl">para JAWS (vie 10:30)</span></div>
+      <div class="stat"><div class="big" id="pc">0/0</div><span>tareas listas</span></div>
+      <div class="prog"><i id="pb"></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" style="padding-bottom:0">
+  <nav class="wrap days">
+    <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
+    <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible</span></a>
+    <a class="day" href="#domingo"><b>Domingo 13</b><small>Red Bull Arena y HWM Arena</small><br><span class="tag">Inglourious Basterds</span> <span class="tag">Die Hard</span></a>
+  </nav>
+</div>
+
+<section class="band" id="viernes">
+  <div class="wrap">
+    <h2>Viernes 11 · 3 WODs</h2>
+    <p class="sub">JAWS se gana en el agua. Fast &amp; Furious se gana corriendo. Fight Club se gana sin fallar reps.</p>
+    <div class="wod">
+      <div>
+        <h3>JAWS</h3>
+        <div class="meta">10:30 a. m. · piscina · time cap 8 min · largo de 25 m</div>
+        <ul class="mv">
+          <li><b>30 cal</b><span>Bike-erg</span></li>
+          <li class="sw"><b>100 m</b><span>Nado (4 largos)</span></li>
+          <li><b>30 cal</b><span>Bike-erg</span></li>
+          <li class="sw"><b>100 m</b><span>Nado (4 largos)</span></li>
+        </ul>
+        <div class="meta">Tu prueba: 50 air squats + 100 m + 40 lunges + 100 m = <b>7:10</b>. El nado estimado salió en unos 2:20–2:30 por cada 100 m.</div>
+      </div>
+      <div class="split" id="split"></div>
+    </div>
+
+    <div class="cols" id="strat"></div>
+
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Fast &amp; Furious</h3>
+        <div class="meta">2:36 p. m. · cancha · time cap 12 min</div>
+        <ul class="mv">
+          <li><b>1 vuelta</b><span>Carrera (350 m)</span></li>
+          <li><b>20</b><span>Dumbbell box step-up over</span></li>
+          <li><b>2 vueltas</b><span>Carrera (700 m)</span></li>
+          <li><b>20</b><span>Dumbbell box step-up over</span></li>
+          <li><b>1 vuelta</b><span>Carrera (350 m)</span></li>
+        </ul>
+        <div class="meta">Mancuernas 2 × 25 kg · cajón de 50 cm · 1.400 m de carrera en total. Tu prueba: <b>10:10</b>. Los parciales de la prueba son estimados.</div>
+      </div>
+      <div class="split" id="split2"></div>
+    </div>
+    <div class="cols" id="strat2"></div>
+
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Fight Club</h3>
+        <div class="meta">5:06 p. m. · Red Bull Arena · time cap 12 min</div>
+        <ul class="mv">
+          <li><b>5-4-3</b><span>Rope climbs (4,5 m, la 1.ª de cada serie legless)</span></li>
+          <li class="sw"><b>20 cal</b><span>Hurricane, en cada ronda</span></li>
+          <li><b>5-4-3</b><span>Clean &amp; jerk a 225 lb (102 kg)</span></li>
+        </ul>
+        <div class="meta">3 rondas: cuerda, bici y barra. 12 subidas (3 legless), 60 calorías y 12 clean &amp; jerk pesados. El plan de tiempos es una estimación hasta que tengas tus parciales de hoy.</div>
+      </div>
+      <div class="split" id="split3"></div>
+    </div>
+    <div class="cols" id="strat3"></div>
+
+    <h3 style="font-size:30px;margin:34px 0 6px">Viernes completo</h3>
+    <ul class="sched" id="fri"></ul>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Antes de la competencia</h2>
+    <p class="sub">Miércoles y jueves: practicar sin cansarte.</p>
+    <div class="cols" id="prep"></div>
+  </div>
+</section>
+
+<section class="band" id="sabado">
+  <div class="wrap">
+    <h2>Sábado 12</h2>
+    <p class="sub">Dos WODs en la tarde. The Odyssey se gana sin fallar muscle-ups. Mission Impossible se gana partiendo bien los thrusters.</p>
+    <div class="wod">
+      <div>
+        <h3>The Odyssey</h3>
+        <div class="meta">Red Bull Arena · time cap 10 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>5</b><span>Wall walks</span></li>
+          <li><b>15</b><span>Hang snatch a 135 lb (61 kg)</span></li>
+          <li class="sw"><b>10</b><span>Ring muscle-ups</span></li>
+          <li><b>15</b><span>Hang snatch</span></li>
+          <li class="sw"><b>20</b><span>Bar muscle-ups</span></li>
+          <li><b>5</b><span>Wall walks</span></li>
+        </ul>
+        <div class="meta">Por tiempo. Si llega el límite, cada rep cuenta. Tu prueba: llegaste a los bar muscle-ups y ahí se acabó el tiempo.</div>
+      </div>
+      <div class="box">
+        <h4>Dónde se decide</h4>
+        <p style="margin:0 0 8px">30 muscle-ups (10 en anillas y 20 en barra) entre dos bloques de snatch. La barra a 61 kg es ligera para ti; los brazos y el agarre son el límite.</p>
+        <p style="margin:0">Plan: wall walks y snatch rápidos para llegar a los bar MU con tiempo, y ahí sumar todas las reps posibles. Cada bar MU es un punto.</p>
+      </div>
+    </div>
+    <div class="cols" id="strat4"></div>
+
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Mission Impossible</h3>
+        <div class="meta">HWM Arena · time cap 13 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>40</b><span>Dumbbell thrusters</span></li>
+          <li class="sw"><b>40 cal</b><span>Remo</span></li>
+          <li><b>40</b><span>Dumbbell bench press</span></li>
+          <li><b>40</b><span>Lateral burpees al banco</span></li>
+        </ul>
+        <div class="meta">Mancuernas 2 × 25 kg. Chipper: se hace todo en orden y una sola vez. Tu prueba: <b>10:00</b>. Meta: unos 9:45 con el mismo plan.</div>
+      </div>
+      <div class="split" id="split5"></div>
+    </div>
+    <div class="cols" id="strat5"></div>
+    <ul class="sched" id="sat"></ul>
+  </div>
+</section>
+
+<section class="band" id="domingo" style="padding-top:0">
+  <div class="wrap">
+    <h2>Domingo 13</h2>
+    <p class="sub">Inglourious Basterds se decide en los handstand push-ups. Die Hard, en los handstand walks.</p>
+    <div class="wod" style="margin-bottom:24px">
+      <div>
+        <h3>Inglourious Basterds</h3>
+        <div class="meta">Red Bull Arena · time cap 7 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>10</b><span>Box clears (75 cm)</span></li>
+          <li><b>15</b><span>Deadlift a 275 lb (125 kg)</span></li>
+          <li class="sw"><b>20</b><span>Toes to bar</span></li>
+          <li class="sw"><b>25</b><span>Strict handstand push-ups</span></li>
+          <li class="sw"><b>20</b><span>Toes to bar</span></li>
+          <li><b>15</b><span>Deadlift</span></li>
+          <li><b>10</b><span>Box clears</span></li>
+        </ul>
+        <div class="meta">7 minutos es muy poco: lo más probable es que el puntaje sean las reps. El plan de tiempos es una estimación.</div>
+      </div>
+      <div class="split" id="split6"></div>
+    </div>
+    <div class="cols" id="strat6" style="margin-bottom:24px"></div>
+
+    <div class="wod" style="margin-bottom:24px">
+      <div>
+        <h3>Die Hard</h3>
+        <div class="meta">HWM Arena · time cap 8 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>4</b><span>Sandbag belly carry</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk</span></li>
+          <li><b>20</b><span>Sandbag squat</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk + free HSPU</span></li>
+          <li><b>10</b><span>Sandbag clean</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk con obstáculo</span></li>
+        </ul>
+        <div class="meta">Sandbag de 150 lb (68 kg). Falta confirmar el largo de cada tramo.</div>
+      </div>
+      <div class="box">
+        <h4>Dónde se decide</h4>
+        <p style="margin:0 0 8px">Tres tramos de handstand walk, cada vez más difíciles. El sandbag es trabajo de fuerza que haces bien; las manos son las que deciden el puntaje.</p>
+        <p style="margin:0">Plan: sandbag rápido y sin soltarlo, para llegar a cada handstand walk con los hombros frescos y respirando.</p>
+      </div>
+    </div>
+    <div class="cols" id="strat7" style="margin-bottom:24px"></div>
+    <div class="pend">
+      <b>Falta para completar el plan</b>
+      <ul>
+        <li>La hora de cada WOD del sábado y del domingo</li>
+        <li>Tus máximos seguidos: bar MU, strict HSPU y toes to bar</li>
+        <li>Cuántos metros caminas en handstand y si haces free HSPU</li>
+      </ul>
+    </div>
+    <p class="note" id="sync"></p>
+  </div>
+</section>
+
+<script>
+{
+const SPLITS = [
+  {name:'Si nadas como en la prueba', segs:[['b',80,'Bici'],['t',10,''],['s',150,'Nado'],['t',10,''],['b',80,'Bici'],['t',10,''],['s',150,'Nado']]},
+  {name:'Meta del viernes', segs:[['b',85,'Bici'],['t',8,''],['s',130,'Nado'],['t',8,''],['b',85,'Bici'],['t',9,''],['s',130,'Nado']]}
+];
+const SPLITS2 = [
+  {name:'Tu prueba (estimado)', segs:[['r',100,'Correr'],['t',10,''],['u',75,'Step'],['t',10,''],['r',210,'Correr'],['t',10,''],['u',85,'Step'],['t',10,''],['r',100,'Correr']]},
+  {name:'Meta del viernes', segs:[['r',98,'Correr'],['t',7,''],['u',68,'Step'],['t',7,''],['r',205,'Correr'],['t',7,''],['u',75,'Step'],['t',7,''],['r',96,'Correr']]}
+];
+const SPLITS3 = [
+  {name:'Ensayo del miércoles: 2 rondas', segs:[['t',600,'Rondas 1 y 2']]},
+  {name:'Meta: llegar a la barra en la 3.ª ronda', segs:[['u',115,'Cuerda'],['t',5,''],['s',62,'Bici'],['t',5,''],['r',90,'C&J'],['t',5,''],['u',100,'Cuerda'],['t',5,''],['s',62,'Bici'],['t',5,''],['r',80,'C&J'],['t',5,''],['u',80,'Cuerda'],['t',5,''],['s',65,'Bici'],['t',5,''],['r',26,'']]}
+];
+const STRAT3 = [
+  {h:'Cuerda: cuidar el agarre', items:[
+    ['c1','La legless primero, fresco: tirones largos, pocos agarres','Es la rep más cara de cada serie'],
+    ['c2','El resto con J-hook: rodillas altas, pararte sobre el pie y estirarte','3 tirones largos hasta arriba, no 6 cortos'],
+    ['c3','Bajar frenando con los pies, manos sueltas','También después de la legless: la bajada puede usar piernas. Descansa el agarre y es más rápido.'],
+    ['c5','Partir antes de fallar: 1L + 2 + 2, luego 1L + 3, luego 1L + 2','10 segundos de pie entre bloques. Quedarte colgado a media cuerda es lo que más tiempo cuesta.'],
+    ['c6','Tiza antes de cada serie de cuerda'],
+    ['c4','Sacudir los antebrazos camino a la bici']]},
+  {h:'Hurricane: recuperar', items:[
+    ['h1','Más piernas que brazos, agarre suave','Los antebrazos descansan antes de la barra'],
+    ['h2','Ritmo constante, sin piques'],
+    ['h3','Últimas 3 calorías: respirar profundo y pensar en el setup de la barra']]},
+  {h:'Clean & jerk a 102 kg', items:[
+    ['j1','Singles: soltar desde arriba con control','102 kg es el 82% de tu C&J (125 kg) y el 78% de tu clean (130 kg)'],
+    ['j2','3 respiraciones y de vuelta a la barra','Nunca más de 10–15 s entre reps'],
+    ['j3','Cero reps fallidas','Un fallo cuesta más que 10 s de descanso'],
+    ['j4','Mismo setup cada rep: pies, agarre gancho, espalda firme'],
+    ['j5','El jerk es tu límite: 1–2 respiraciones en el rack y dip corto y firme','Tu clean es mayor que tu C&J, así que la barra se cae arriba, no abajo'],
+    ['j6','Squat clean, no power','Al 78% con fatiga, el squat clean es más seguro']]}
+];
+const STRAT4 = [
+  {h:'Wall walks', items:[
+    ['w1','Ritmo constante, sin correr','Al inicio para no quemar hombros antes de los muscle-ups'],
+    ['w2','Manos firmes, core apretado, pecho a la pared']]},
+  {h:'Hang snatch a 61 kg', items:[
+    ['n1','Primeros 15: 8 y 7 touch and go','Recibir en power: es peso ligero para ti'],
+    ['n2','Segundos 15: 5, 5 y 5 con 3 respiraciones','El agarre ya viene cansado de los ring muscle-ups'],
+    ['n3','Agarre gancho y la barra pegada al cuerpo']]},
+  {h:'Muscle-ups', items:[
+    ['u7','Ring MU en series cortas que sepas que completas','Un muscle-up fallado cuesta más que 5 s de descanso'],
+    ['u8','Bar MU: series de 3 mientras puedas y después singles cada 8–10 s','Bajar, sacudir, subir. Nunca un intento a medias: un fallo cuesta el doble.'],
+    ['u10','Llegar a los bar MU antes del minuto 6','Lo que ahorras en wall walks y snatch es tiempo para sumar bar MU'],
+    ['u9','Tiza antes de cada serie de gimnasia']]}
+];
+const SPLITS5 = [
+  {name:'Tu prueba', segs:[['t',600,'10:00 completo']]},
+  {name:'Meta del sábado', segs:[['r',160,'Thrusters'],['t',8,''],['s',135,'Remo'],['t',10,''],['u',90,'Bench'],['t',8,''],['r',175,'Burpees']]}
+];
+const STRAT5 = [
+  {h:'Thrusters: partir desde el inicio', items:[
+    ['x1','Series de 10, 8, 8, 7 y 7','5–8 s de descanso entre series, con las mancuernas en los hombros o en el piso'],
+    ['x2','Usar las piernas: el empuje sale del fondo de la sentadilla'],
+    ['x3','Respirar arriba, en cada lockout']]},
+  {h:'Remo y bench press', items:[
+    ['x4','Remo constante: aquí bajas el pulso sin parar','Damper en 5–6, 26–30 paletadas por minuto, empuje fuerte de piernas'],
+    ['x5','Bench: 20 y 20, o 15, 15 y 10','El pecho llega fresco; aprovecharlo'],
+    ['x6','Mancuernas sobre los muslos y rodar hacia atrás para empezar']]},
+  {h:'Burpees al banco', items:[
+    ['x7','Ritmo de metrónomo, sin parar','Mejor un burpee cada 5 s durante 40 que rápido y luego detenido'],
+    ['x8','Confirmar el estándar con los jueces','Salto con dos pies o no'],
+    ['x9','Los últimos 10, a fondo']]}
+];
+const SPLITS6 = [
+  {name:'Estimado a ritmo normal', segs:[['k',40,'Box'],['t',5,''],['r',50,'DL'],['t',8,''],['s',50,'T2B'],['t',8,''],['u',140,'HSPU'],['t',8,''],['s',60,'T2B'],['t',8,''],['r',55,'DL'],['t',8,''],['k',45,'Box']]}
+];
+const STRAT6 = [
+  {h:'Handstand push-ups: el WOD', items:[
+    ['z1','Series de 5 desde la primera, sin llegar al fallo','Un HSPU fallado abajo cuesta mucho más que 5 s de descanso'],
+    ['z2','Patada a la pared rápida y la cabeza al mismo punto cada rep'],
+    ['z3','Bajar con control y empujar fuerte: sin kip, es strict']]},
+  {h:'Deadlift y toes to bar', items:[
+    ['z4','Deadlift: 8 y 7 touch and go la primera vez, 5, 5 y 5 la segunda','A 125 kg es ligero para ti; cuidar la espalda baja'],
+    ['z5','Toes to bar: 10 y 10 la primera vez; la segunda, 7, 7 y 6','El agarre llega cansado de los deadlifts'],
+    ['z6','Tiza antes de los toes to bar']]},
+  {h:'Box clears', items:[
+    ['z7','Salto con dos pies, aterrizar y girar sin pausa'],
+    ['z8','Confirmar el estándar con los jueces','Si se puede tocar el cajón o no'],
+    ['z9','Los últimos 10, a fondo si llegas']]}
+];
+const STRAT7 = [
+  {h:'Handstand walk', items:[
+    ['d1','Pasos cortos, hombros abiertos y core apretado','Mirar entre las manos, no hacia adelante'],
+    ['d2','Antes de patear: 2 respiraciones y manos ya en la línea'],
+    ['d3','Free HSPU: manos un poco más abiertas, bajar corto y controlado'],
+    ['d4','Confirmar con los jueces desde dónde se reinicia si caes']]},
+  {h:'Sandbag a 68 kg', items:[
+    ['d5','Belly carry: abrazo alto contra el pecho y pasos cortos y rápidos','No soltarlo: levantarlo de nuevo cuesta más'],
+    ['d6','Squat: en el hombro si el estándar lo permite, cambiando de lado a las 10'],
+    ['d7','Clean: rodar el saco a los muslos y extender la cadera de golpe']]},
+  {h:'Entre tramos', items:[
+    ['d8','Sacudir brazos y hombros al dejar el sandbag'],
+    ['d9','Tiza en las manos antes de cada handstand walk']]}
+];
+const STRAT2 = [
+  {h:'Carrera: el 70% del WOD', items:[
+    ['r1','Primera vuelta controlada, unos 1:38','Ritmo de 4:40 por km. Si sales a fondo, lo pagas en las 2 vueltas.'],
+    ['r2','Las 2 vueltas del medio a ritmo constante','Aquí se gana o se pierde el WOD'],
+    ['r3','Al salir de los step-ups: pasos cortos y rápidos los primeros 50 m','Para soltar los cuádriceps'],
+    ['r4','Última vuelta a fondo']]},
+  {h:'Step-up over', items:[
+    ['u1','No soltar las mancuernas: 20 seguidos o 10 y 10','Si descansas, que sea de pie con las mancuernas en la mano'],
+    ['u2','Alternar pierna y empujar con el talón'],
+    ['u3','Bajar rápido pero controlado del otro lado'],
+    ['u4','Confirmar el estándar con los jueces','Si piden extensión completa arriba o no']]},
+  {h:'Agarre y transición', items:[
+    ['g1','Mancuernas paralelas al cajón, listas para agarrar'],
+    ['g2','Tiza en las manos antes de cada bloque de step-ups'],
+    ['g3','Brazos como ganchos, hombros atrás: no apretar de más']]}
+];
+const fmt = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+const STRAT = [
+  {h:'Bici al 85%', items:[
+    ['b1','Ritmo constante, sin arrancar a tope'],
+    ['b2','Últimas 5 calorías más suaves: respirar profundo','Para llegar al agua con la respiración controlada'],
+    ['b3','La BikeErg es solo piernas','Las piernas llegan cargadas al agua: patada mínima al nadar'],
+    ['b4','Damper en 4–5 y cadencia de 85–95 rpm','Unos 290 W: 30 calorías en alrededor de 1:25'],
+    ['b5','Ajustar el asiento antes del heat','Rodilla apenas doblada abajo y monitor en calorías']]},
+  {h:'Nado eficiente', items:[
+    ['s1','Impulso fuerte en cada pared y deslizar','3 vueltas por cada 100 m: metros gratis'],
+    ['s2','Patada suave, la fuerza en los brazos'],
+    ['s3','Brazadas largas, respirar cada 2 como siempre','No cambies el patrón por la presión'],
+    ['s4','Vuelta abierta: tocar, girar, respirar'],
+    ['s5','Plan B: medio largo de pecho, nunca pararse en la pared']]},
+  {h:'Transiciones', items:[
+    ['t1','Lentes ajustados antes de arrancar'],
+    ['t2','Salir del agua caminando rápido, no corriendo','El piso mojado resbala'],
+    ['t3','Repasar el recorrido bici ↔ piscina antes del heat']]}
+];
+
+const FRI = [
+  ['6:30','f1','Despertar: 500 ml de agua con una pizca de sal'],
+  ['7:15','f2','Desayuno: unos 120 g de carbos y 30 g de proteína','80 g de avena (en seco) + 2 rebanadas de pan blanco + 1 guineo + 1 cda de miel + 2 huevos enteros y 4 claras. Poca grasa y poca fibra.'],
+  ['7:30','f3','Ir tomando sorbos: unos 500 ml hasta las 9:15'],
+  ['9:30','f4','Snack: 1 guineo mediano o 2 cdas de miel (unos 30 g de carbos)','Café solo si ya lo tomas antes de entrenar'],
+  ['9:50','f5','Calentamiento JAWS','5 min de bici suave, movilidad de hombros, 2–3 piques de 10 s, y 1–2 largos suaves si dejan'],
+  ['10:20','f6','Lentes listos, último sorbo de agua, repasar transiciones'],
+  ['10:30','f7','JAWS','Meta: alrededor de 7:35'],
+  ['10:40','f8','Recuperación: 1 scoop de whey + 500 ml de leche con chocolate','Unos 40 g de proteína y 60 g de carbos'],
+  ['11:45','f9','Almuerzo, casi 3 horas antes de Fast & Furious','150 g de pollo + 250 g de arroz blanco cocido + poca verdura. Poca grasa y poca fibra.'],
+  ['13:00','f10','500 ml de agua con electrolitos'],
+  ['13:45','f11','Snack: 1 guineo o 2 cdas de miel'],
+  ['14:00','f12','Calentamiento Fast & Furious','5 min de trote suave, movilidad de cadera y tobillo, 2 × 5 step-ups con las mancuernas y 2 aceleraciones de 50 m'],
+  ['14:36','f13','Fast & Furious','Meta: alrededor de 9:30'],
+  ['14:50','f14','Recuperación rápida: 1 scoop de whey + 1 guineo + 500 ml de bebida deportiva','Hay solo 2 horas y media hasta Fight Club'],
+  ['15:30','f15','Comida ligera: 2 rebanadas de pan blanco con miel + 60 g de pavo','Nada pesado: viene la barra de 102 kg'],
+  ['16:15','f16','Snack: 2 cdas de miel o 1 gel','Café solo si ya lo tomas antes de entrenar'],
+  ['16:30','f17','Calentamiento Fight Club','Clean & jerk subiendo: barra, 60, 75, 85 y 95 kg en singles. 1 subida de cuerda normal y 1 legless corta. 30 s de bici.'],
+  ['17:06','f18','Fight Club','Meta: 2 rondas en unos 9:00 y llegar a la barra de la 3.ª. Cada caloría y cada rep cuentan.'],
+  ['17:20','f19','Recuperación: 1 scoop de whey + 500 ml de leche con chocolate'],
+  ['19:30','f20','Cena de recarga para el sábado','180 g de proteína magra + 300 g de arroz o papa + ensalada. Nada frito ni nuevo.'],
+  ['22:00','f21','A dormir: 8 horas']
+];
+const SAT = [];
+
+const PREP = [
+  {h:'Miércoles 9 · WOD 3 del viernes', items:[
+    ['p7','Ensayo del WOD 3 al 85–90%, no a fondo','Practicar ritmo, transiciones y cómo partir las reps'],
+    ['p8','Anotar los parciales de cada parte'],
+    ['p9','Cena con carbos y dormir 8 horas']]},
+  {h:'Jueves 10 · nado en la mañana', items:[
+    ['p1','3 rondas: 20 air squats rápidas + 10 jump squats en el borde, y enseguida 50 m de crol','Sustituye la BikeErg: piernas cargadas y pulso alto al entrar al agua. 2 minutos de descanso.'],
+    ['p2','Vuelta abierta en cada pared y patada mínima'],
+    ['p3','200 m suaves para soltar y salir. Nada más.'],
+    ['p4','En la tarde: solo movilidad, sin entrenar'],
+    ['p5','Dormir 8 horas'],
+    ['p6','Dejar listo el desayuno del viernes']]},
+  {h:'Mochila', items:[
+    ['m1','Lentes de natación (y un par de repuesto)'],
+    ['m2','Traje de baño, gorro, toalla y chanclas'],
+    ['m3','Ropa seca de cambio'],
+    ['m4','Botella de agua y electrolitos'],
+    ['m5','Guineo, miel y batido de proteína']]}
+];
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem('wst-checks')||'{}'); } catch(e) {}
+let db = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chk = (id,t,sm) => `<label class="chk" data-id="${id}"><input type="checkbox" id="c-${id}"><span>${esc(t)}${sm?`<small>${esc(sm)}</small>`:''}</span></label>`;
+const boxes = list => list.map(g => `<div class="box"><h4>${esc(g.h)}</h4>${g.items.map(i=>chk(...i)).join('')}</div>`).join('');
+
+function drawSplit(id, rows, CAP, SCALE, key){
+  document.getElementById(id).innerHTML = rows.map(r => {
+    const tot = r.segs.reduce((a,s)=>a+s[1],0);
+    return `<div class="srow"><div class="lab"><span>${esc(r.name)}</span><em class="${tot>CAP?'over':'under'}">${fmt(tot)}</em></div>
+    <div class="bar">${r.segs.map(s=>`<div class="${s[0]}" style="width:${s[1]/SCALE*100}%">${s[2]?esc(s[2])+' '+fmt(s[1]):''}</div>`).join('')}<span class="cap" data-l="Time cap ${fmt(CAP)}" style="left:${CAP/SCALE*100}%"></span></div></div>`;
+  }).join('') + `<div class="key">${key.map(([c,l])=>`<span><i style="background:var(--${c})"></i>${l}</span>`).join('')}</div>`;
+}
+drawSplit('split', SPLITS, 480, 540, [['bike','Bici'],['pool','Nado'],['mut','Transición']]);
+drawSplit('split2', SPLITS2, 720, 780, [['or','Carrera'],['bike','Step-ups'],['mut','Transición']]);
+drawSplit('split3', SPLITS3, 720, 780, [['bike','Cuerda'],['pool','Hurricane'],['or','Clean & jerk'],['mut','Transición']]);
+drawSplit('split5', SPLITS5, 780, 840, [['or','Thrusters y burpees'],['pool','Remo'],['bike','Bench'],['mut','Transición']]);
+drawSplit('split6', SPLITS6, 420, 500, [['ok','Box clears'],['or','Deadlift'],['pool','Toes to bar'],['bike','HSPU'],['mut','Transición']]);
+document.getElementById('strat').innerHTML = boxes(STRAT);
+document.getElementById('strat2').innerHTML = boxes(STRAT2);
+document.getElementById('strat3').innerHTML = boxes(STRAT3);
+document.getElementById('strat4').innerHTML = boxes(STRAT4);
+document.getElementById('strat5').innerHTML = boxes(STRAT5);
+document.getElementById('strat6').innerHTML = boxes(STRAT6);
+document.getElementById('strat7').innerHTML = boxes(STRAT7);
+document.getElementById('prep').innerHTML = boxes(PREP);
+const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
+document.getElementById('fri').innerHTML = sched(FRI);
+document.getElementById('sat').innerHTML = sched(SAT);
+
+const all = [...document.querySelectorAll('.chk')];
+function render(){
+  let n=0;
+  all.forEach(l => { const on = !!state[l.dataset.id]; l.querySelector('input').checked = on; l.classList.toggle('done', on); if(on) n++; });
+  document.getElementById('pc').textContent = n+'/'+all.length;
+  document.getElementById('pb').style.width = (n/all.length*100)+'%';
+}
+all.forEach(l => l.querySelector('input').addEventListener('change', e => {
+  const id = l.dataset.id, v = e.target.checked;
+  state[id] = v; render();
+  try { localStorage.setItem('wst-checks', JSON.stringify(state)); } catch(err) {}
+  if (db) db.collection('checks').doc(id).set({done:v, at:Date.now()}).catch(()=>{ document.getElementById('sync').textContent = 'No se pudo guardar en la nube; queda guardado en este dispositivo.'; });
+}));
+render();
+
+function tick(){
+  const target = new Date(2026,11,11,10,30), d = target - new Date();
+  const el = document.getElementById('cd'), lb = document.getElementById('cdl');
+  if (d <= 0) { el.textContent = '¡Hoy!'; lb.textContent = 'a competir'; return; }
+  const h = Math.floor(d/3600000);
+  el.textContent = h >= 24 ? Math.floor(h/24)+'d '+(h%24)+'h' : h+'h '+Math.floor(d%3600000/60000)+'m';
+}
+tick(); setInterval(tick, 30000);
+
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch(e) { db = null; }
+  const sync = document.getElementById('sync');
+  if (!db) { sync.textContent = 'Las marcas se guardan en este dispositivo.'; return; }
+  const timer = setTimeout(()=>{ sync.textContent = 'Sin conexión a la nube por ahora; tus marcas siguen en este dispositivo.'; }, 10000);
+  db.collection('checks').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); sync.textContent = 'Marcas sincronizadas en todos tus dispositivos.'; }
+    snap.docs.forEach(d => { const v = d.data(); state[d.id] = !!v.done; });
+    render();
+  }, () => { clearTimeout(timer); sync.textContent = 'Las marcas se guardan en este dispositivo.'; });
+})();
+}
+</script>
