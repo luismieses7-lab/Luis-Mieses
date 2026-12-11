@@ -48,7 +48,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 .srow .lab em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:800;white-space:nowrap}
 .bar{position:relative;display:flex;height:44px;border-radius:6px;overflow:visible}
 .bar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap}
-.bar .b{background:var(--bike);color:var(--bg)}.bar .s{background:var(--pool)}.bar .t{background:var(--mut)}.bar .r{background:var(--or);color:#1b0d03}.bar .u{background:var(--bike);color:var(--bg)}
+.bar .b{background:var(--bike);color:var(--bg)}.bar .s{background:var(--pool)}.bar .t{background:var(--mut)}.bar .r{background:var(--or);color:#1b0d03}.bar .u{background:var(--bike);color:var(--bg)}.bar .k{background:var(--ok)}
 .cap{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--or)}
 .cap::after{content:attr(data-l);position:absolute;top:-22px;left:-40px;font-size:13px;font-weight:600;color:var(--or2);white-space:nowrap}
 .over{color:var(--or2)}.under{color:var(--ok)}
@@ -92,7 +92,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
   <nav class="wrap days">
     <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
     <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible</span></a>
-    <a class="day" href="#domingo"><b>Domingo 13</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
+    <a class="day" href="#domingo"><b>Domingo 13</b><small>Red Bull Arena</small><br><span class="tag">Inglourious Basterds</span></a>
   </nav>
 </div>
 
@@ -210,12 +210,30 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <section class="band" id="domingo" style="padding-top:0">
   <div class="wrap">
     <h2>Domingo 13</h2>
-    <p class="sub">Los WODs del domingo se agregan aquí en cuanto los mandes.</p>
+    <p class="sub">Inglourious Basterds se decide en los handstand push-ups.</p>
+    <div class="wod" style="margin-bottom:24px">
+      <div>
+        <h3>Inglourious Basterds</h3>
+        <div class="meta">Red Bull Arena · time cap 7 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>10</b><span>Box clears (75 cm)</span></li>
+          <li><b>15</b><span>Deadlift a 275 lb (125 kg)</span></li>
+          <li class="sw"><b>20</b><span>Toes to bar</span></li>
+          <li class="sw"><b>25</b><span>Strict handstand push-ups</span></li>
+          <li class="sw"><b>20</b><span>Toes to bar</span></li>
+          <li><b>15</b><span>Deadlift</span></li>
+          <li><b>10</b><span>Box clears</span></li>
+        </ul>
+        <div class="meta">7 minutos es muy poco: lo más probable es que el puntaje sean las reps. El plan de tiempos es una estimación.</div>
+      </div>
+      <div class="split" id="split6"></div>
+    </div>
+    <div class="cols" id="strat6" style="margin-bottom:24px"></div>
     <div class="pend">
       <b>Falta para completar el plan</b>
       <ul>
-        <li>Los WODs y horarios del sábado</li>
-        <li>Los WODs y horarios del domingo</li>
+        <li>La hora de cada WOD del sábado y del domingo</li>
+        <li>Tus máximos seguidos: bar MU, strict HSPU y toes to bar</li>
       </ul>
     </div>
     <p class="note" id="sync"></p>
@@ -287,6 +305,23 @@ const STRAT5 = [
     ['x7','Ritmo de metrónomo, sin parar','Mejor un burpee cada 5 s durante 40 que rápido y luego detenido'],
     ['x8','Confirmar el estándar con los jueces','Salto con dos pies o no'],
     ['x9','Los últimos 10, a fondo']]}
+];
+const SPLITS6 = [
+  {name:'Estimado a ritmo normal', segs:[['k',40,'Box'],['t',5,''],['r',50,'DL'],['t',8,''],['s',50,'T2B'],['t',8,''],['u',140,'HSPU'],['t',8,''],['s',60,'T2B'],['t',8,''],['r',55,'DL'],['t',8,''],['k',45,'Box']]}
+];
+const STRAT6 = [
+  {h:'Handstand push-ups: el WOD', items:[
+    ['z1','Series de 5 desde la primera, sin llegar al fallo','Un HSPU fallado abajo cuesta mucho más que 5 s de descanso'],
+    ['z2','Patada a la pared rápida y la cabeza al mismo punto cada rep'],
+    ['z3','Bajar con control y empujar fuerte: sin kip, es strict']]},
+  {h:'Deadlift y toes to bar', items:[
+    ['z4','Deadlift: 8 y 7 touch and go la primera vez, 5, 5 y 5 la segunda','A 125 kg es ligero para ti; cuidar la espalda baja'],
+    ['z5','Toes to bar: 10 y 10 la primera vez; la segunda, 7, 7 y 6','El agarre llega cansado de los deadlifts'],
+    ['z6','Tiza antes de los toes to bar']]},
+  {h:'Box clears', items:[
+    ['z7','Salto con dos pies, aterrizar y girar sin pausa'],
+    ['z8','Confirmar el estándar con los jueces','Si se puede tocar el cajón o no'],
+    ['z9','Los últimos 10, a fondo si llegas']]}
 ];
 const STRAT2 = [
   {h:'Carrera: el 70% del WOD', items:[
@@ -388,11 +423,13 @@ drawSplit('split', SPLITS, 480, 540, [['bike','Bici'],['pool','Nado'],['mut','Tr
 drawSplit('split2', SPLITS2, 720, 780, [['or','Carrera'],['bike','Step-ups'],['mut','Transición']]);
 drawSplit('split3', SPLITS3, 720, 780, [['bike','Cuerda'],['pool','Hurricane'],['or','Clean & jerk'],['mut','Transición']]);
 drawSplit('split5', SPLITS5, 780, 840, [['or','Thrusters y burpees'],['pool','Remo'],['bike','Bench'],['mut','Transición']]);
+drawSplit('split6', SPLITS6, 420, 500, [['ok','Box clears'],['or','Deadlift'],['pool','Toes to bar'],['bike','HSPU'],['mut','Transición']]);
 document.getElementById('strat').innerHTML = boxes(STRAT);
 document.getElementById('strat2').innerHTML = boxes(STRAT2);
 document.getElementById('strat3').innerHTML = boxes(STRAT3);
 document.getElementById('strat4').innerHTML = boxes(STRAT4);
 document.getElementById('strat5').innerHTML = boxes(STRAT5);
+document.getElementById('strat6').innerHTML = boxes(STRAT6);
 document.getElementById('prep').innerHTML = boxes(PREP);
 const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
