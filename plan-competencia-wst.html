@@ -91,7 +91,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <div class="band" style="padding-bottom:0">
   <nav class="wrap days">
     <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
-    <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag wait">WOD 2 por cargar</span></a>
+    <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible</span></a>
     <a class="day" href="#domingo"><b>Domingo 13</b><small>WODs por cargar</small><br><span class="tag wait">Pendiente</span></a>
   </nav>
 </div>
@@ -165,7 +165,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <section class="band" id="sabado">
   <div class="wrap">
     <h2>Sábado 12</h2>
-    <p class="sub">Dos WODs en la tarde. The Odyssey se gana sin fallar muscle-ups.</p>
+    <p class="sub">Dos WODs en la tarde. The Odyssey se gana sin fallar muscle-ups. Mission Impossible se gana partiendo bien los thrusters.</p>
     <div class="wod">
       <div>
         <h3>The Odyssey</h3>
@@ -187,6 +187,22 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
       </div>
     </div>
     <div class="cols" id="strat4"></div>
+
+    <div class="wod" style="margin-top:40px">
+      <div>
+        <h3>Mission Impossible</h3>
+        <div class="meta">HWM Arena · time cap 13 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>40</b><span>Dumbbell thrusters</span></li>
+          <li class="sw"><b>40 cal</b><span>Remo</span></li>
+          <li><b>40</b><span>Dumbbell bench press</span></li>
+          <li><b>40</b><span>Lateral burpees al banco</span></li>
+        </ul>
+        <div class="meta">Mancuernas 2 × 25 kg. Chipper: se hace todo en orden y una sola vez. El plan de tiempos es una estimación.</div>
+      </div>
+      <div class="split" id="split5"></div>
+    </div>
+    <div class="cols" id="strat5"></div>
     <ul class="sched" id="sat"></ul>
   </div>
 </section>
@@ -252,6 +268,23 @@ const STRAT4 = [
     ['u7','Ring MU en series cortas que sepas que completas','Un muscle-up fallado cuesta más que 5 s de descanso'],
     ['u8','Bar MU en series de 4–5 desde el inicio, luego singles rápidos','No esperes a quedarte sin brazos para partir'],
     ['u9','Tiza antes de cada serie de gimnasia']]}
+];
+const SPLITS5 = [
+  {name:'Meta del sábado', segs:[['r',170,'Thrusters'],['t',10,''],['s',140,'Remo'],['t',15,''],['u',100,'Bench'],['t',10,''],['r',200,'Burpees']]}
+];
+const STRAT5 = [
+  {h:'Thrusters: partir desde el inicio', items:[
+    ['x1','Series de 10, 8, 8, 7 y 7','5–8 s de descanso entre series, con las mancuernas en los hombros o en el piso'],
+    ['x2','Usar las piernas: el empuje sale del fondo de la sentadilla'],
+    ['x3','Respirar arriba, en cada lockout']]},
+  {h:'Remo y bench press', items:[
+    ['x4','Remo constante: aquí bajas el pulso sin parar','Damper en 5–6, 26–30 paletadas por minuto, empuje fuerte de piernas'],
+    ['x5','Bench: 20 y 20, o 15, 15 y 10','El pecho llega fresco; aprovecharlo'],
+    ['x6','Mancuernas sobre los muslos y rodar hacia atrás para empezar']]},
+  {h:'Burpees al banco', items:[
+    ['x7','Ritmo de metrónomo, sin parar','Mejor un burpee cada 5 s durante 40 que rápido y luego detenido'],
+    ['x8','Confirmar el estándar con los jueces','Salto con dos pies o no'],
+    ['x9','Los últimos 10, a fondo']]}
 ];
 const STRAT2 = [
   {h:'Carrera: el 70% del WOD', items:[
@@ -352,10 +385,12 @@ function drawSplit(id, rows, CAP, SCALE, key){
 drawSplit('split', SPLITS, 480, 540, [['bike','Bici'],['pool','Nado'],['mut','Transición']]);
 drawSplit('split2', SPLITS2, 720, 780, [['or','Carrera'],['bike','Step-ups'],['mut','Transición']]);
 drawSplit('split3', SPLITS3, 720, 780, [['bike','Cuerda'],['pool','Hurricane'],['or','Clean & jerk'],['mut','Transición']]);
+drawSplit('split5', SPLITS5, 780, 840, [['or','Thrusters y burpees'],['pool','Remo'],['bike','Bench'],['mut','Transición']]);
 document.getElementById('strat').innerHTML = boxes(STRAT);
 document.getElementById('strat2').innerHTML = boxes(STRAT2);
 document.getElementById('strat3').innerHTML = boxes(STRAT3);
 document.getElementById('strat4').innerHTML = boxes(STRAT4);
+document.getElementById('strat5').innerHTML = boxes(STRAT5);
 document.getElementById('prep').innerHTML = boxes(PREP);
 const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
