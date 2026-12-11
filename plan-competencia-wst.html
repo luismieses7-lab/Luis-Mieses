@@ -92,7 +92,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
   <nav class="wrap days">
     <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
     <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible</span></a>
-    <a class="day" href="#domingo"><b>Domingo 13</b><small>Red Bull Arena</small><br><span class="tag">Inglourious Basterds</span></a>
+    <a class="day" href="#domingo"><b>Domingo 13</b><small>Red Bull Arena y HWM Arena</small><br><span class="tag">Inglourious Basterds</span> <span class="tag">Die Hard</span></a>
   </nav>
 </div>
 
@@ -210,7 +210,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <section class="band" id="domingo" style="padding-top:0">
   <div class="wrap">
     <h2>Domingo 13</h2>
-    <p class="sub">Inglourious Basterds se decide en los handstand push-ups.</p>
+    <p class="sub">Inglourious Basterds se decide en los handstand push-ups. Die Hard, en los handstand walks.</p>
     <div class="wod" style="margin-bottom:24px">
       <div>
         <h3>Inglourious Basterds</h3>
@@ -229,11 +229,34 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
       <div class="split" id="split6"></div>
     </div>
     <div class="cols" id="strat6" style="margin-bottom:24px"></div>
+
+    <div class="wod" style="margin-bottom:24px">
+      <div>
+        <h3>Die Hard</h3>
+        <div class="meta">HWM Arena · time cap 8 min · hora por confirmar</div>
+        <ul class="mv">
+          <li><b>4</b><span>Sandbag belly carry</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk</span></li>
+          <li><b>20</b><span>Sandbag squat</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk + free HSPU</span></li>
+          <li><b>10</b><span>Sandbag clean</span></li>
+          <li class="sw"><b>2</b><span>Handstand walk con obstáculo</span></li>
+        </ul>
+        <div class="meta">Sandbag de 150 lb (68 kg). Falta confirmar el largo de cada tramo.</div>
+      </div>
+      <div class="box">
+        <h4>Dónde se decide</h4>
+        <p style="margin:0 0 8px">Tres tramos de handstand walk, cada vez más difíciles. El sandbag es trabajo de fuerza que haces bien; las manos son las que deciden el puntaje.</p>
+        <p style="margin:0">Plan: sandbag rápido y sin soltarlo, para llegar a cada handstand walk con los hombros frescos y respirando.</p>
+      </div>
+    </div>
+    <div class="cols" id="strat7" style="margin-bottom:24px"></div>
     <div class="pend">
       <b>Falta para completar el plan</b>
       <ul>
         <li>La hora de cada WOD del sábado y del domingo</li>
         <li>Tus máximos seguidos: bar MU, strict HSPU y toes to bar</li>
+        <li>Cuántos metros caminas en handstand y si haces free HSPU</li>
       </ul>
     </div>
     <p class="note" id="sync"></p>
@@ -322,6 +345,20 @@ const STRAT6 = [
     ['z7','Salto con dos pies, aterrizar y girar sin pausa'],
     ['z8','Confirmar el estándar con los jueces','Si se puede tocar el cajón o no'],
     ['z9','Los últimos 10, a fondo si llegas']]}
+];
+const STRAT7 = [
+  {h:'Handstand walk', items:[
+    ['d1','Pasos cortos, hombros abiertos y core apretado','Mirar entre las manos, no hacia adelante'],
+    ['d2','Antes de patear: 2 respiraciones y manos ya en la línea'],
+    ['d3','Free HSPU: manos un poco más abiertas, bajar corto y controlado'],
+    ['d4','Confirmar con los jueces desde dónde se reinicia si caes']]},
+  {h:'Sandbag a 68 kg', items:[
+    ['d5','Belly carry: abrazo alto contra el pecho y pasos cortos y rápidos','No soltarlo: levantarlo de nuevo cuesta más'],
+    ['d6','Squat: en el hombro si el estándar lo permite, cambiando de lado a las 10'],
+    ['d7','Clean: rodar el saco a los muslos y extender la cadera de golpe']]},
+  {h:'Entre tramos', items:[
+    ['d8','Sacudir brazos y hombros al dejar el sandbag'],
+    ['d9','Tiza en las manos antes de cada handstand walk']]}
 ];
 const STRAT2 = [
   {h:'Carrera: el 70% del WOD', items:[
@@ -430,6 +467,7 @@ document.getElementById('strat3').innerHTML = boxes(STRAT3);
 document.getElementById('strat4').innerHTML = boxes(STRAT4);
 document.getElementById('strat5').innerHTML = boxes(STRAT5);
 document.getElementById('strat6').innerHTML = boxes(STRAT6);
+document.getElementById('strat7').innerHTML = boxes(STRAT7);
 document.getElementById('prep').innerHTML = boxes(PREP);
 const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
