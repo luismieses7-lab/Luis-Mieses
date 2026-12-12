@@ -91,7 +91,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <div class="band" style="padding-bottom:0">
   <nav class="wrap days">
     <a class="day" href="#viernes"><b>Viernes 11</b><small>Piscina, cancha y arena</small><br><span class="tag">JAWS · 10:30</span> <span class="tag">Fast &amp; Furious · 2:36</span> <span class="tag">Fight Club · 5:06</span></a>
-    <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible</span></a>
+    <a class="day" href="#sabado"><b>Sábado 12</b><small>Red Bull Arena · en la tarde</small><br><span class="tag">The Odyssey</span> <span class="tag">Mission Impossible · 3:00</span></a>
     <a class="day" href="#domingo"><b>Domingo 13</b><small>Red Bull Arena y HWM Arena</small><br><span class="tag">Inglourious Basterds</span> <span class="tag">Die Hard</span></a>
   </nav>
 </div>
@@ -103,7 +103,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod">
       <div>
         <h3>JAWS</h3>
-        <div class="meta">10:30 a. m. · piscina · time cap 8 min · largo de 25 m</div>
+        <div class="meta">10:30 a. m. · piscina · time cap 8 min · largo de 25 m · resultado: <b>8:06</b></div>
         <ul class="mv">
           <li><b>30 cal</b><span>Bike-erg</span></li>
           <li class="sw"><b>100 m</b><span>Nado (4 largos)</span></li>
@@ -137,7 +137,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod" style="margin-top:40px">
       <div>
         <h3>Fight Club</h3>
-        <div class="meta">5:06 p. m. · Red Bull Arena · time cap 12 min</div>
+        <div class="meta">5:06 p. m. · Red Bull Arena · time cap 12 min · resultado: <b>2 rondas + 3 cuerdas + 8 cal</b> (mejor que el ensayo)</div>
         <ul class="mv">
           <li><b>5-4-3</b><span>Rope climbs (4,5 m, la 1.ª de cada serie legless)</span></li>
           <li class="sw"><b>20 cal</b><span>Hurricane, en cada ronda</span></li>
@@ -191,7 +191,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
     <div class="wod" style="margin-top:40px">
       <div>
         <h3>Mission Impossible</h3>
-        <div class="meta">HWM Arena · time cap 13 min · hora por confirmar</div>
+        <div class="meta">3:00 p. m. · HWM Arena · time cap 13 min</div>
         <ul class="mv">
           <li><b>40</b><span>Dumbbell thrusters</span></li>
           <li class="sw"><b>40 cal</b><span>Remo</span></li>
@@ -266,6 +266,7 @@ section h2{font-size:clamp(30px,4.5vw,40px);font-weight:800;margin-bottom:4px}
 <script>
 {
 const SPLITS = [
+  {name:'Resultado del viernes', segs:[['s',486,'8:06 en competencia']]},
   {name:'Si nadas como en la prueba', segs:[['b',80,'Bici'],['t',10,''],['s',150,'Nado'],['t',10,''],['b',80,'Bici'],['t',10,''],['s',150,'Nado']]},
   {name:'Meta del viernes', segs:[['b',85,'Bici'],['t',8,''],['s',130,'Nado'],['t',8,''],['b',85,'Bici'],['t',9,''],['s',130,'Nado']]}
 ];
@@ -421,7 +422,16 @@ const FRI = [
   ['19:30','f20','Cena de recarga para el sábado','180 g de proteína magra + 300 g de arroz o papa + ensalada. Nada frito ni nuevo.'],
   ['22:00','f21','A dormir: 8 horas']
 ];
-const SAT = [];
+const SAT = [
+  ['8:30','a1','Desayuno grande de recarga','100 g de avena + 3 huevos y 3 claras + 1 guineo + 2 panes blancos + miel (unos 150 g de carbos)'],
+  ['9:00','a2','Agua con electrolitos todo el día: 3 a 4 litros'],
+  ['10:30','a3','20 min de movilidad: hombros, muñecas y caderas + 10 min de caminata suave'],
+  ['12:00','a4','Almuerzo, 3 horas antes','150 g de pollo + 250 g de arroz blanco cocido. Poca grasa.'],
+  ['14:00','a5','Snack: 1 guineo o 2 cdas de miel'],
+  ['14:15','a6','Calentamiento Mission Impossible','5 min de remo suave y movilidad. 2 rondas: 5 thrusters, 5 bench press, 3 burpees laterales y 10 cal de remo subiendo el ritmo.'],
+  ['15:00','a7','Mission Impossible','Meta: 9:30–9:45. Thrusters 10, 8, 8, 7 y 7; burpees a ritmo de metrónomo; últimos 10 a fondo.'],
+  ['15:15','a8','Recuperación: 1 scoop de whey + 1 guineo + 500 ml de bebida deportiva','The Odyssey: hora por confirmar']
+];
 
 const PREP = [
   {h:'Miércoles 9 · WOD 3 del viernes', items:[
@@ -470,7 +480,7 @@ document.getElementById('strat5').innerHTML = boxes(STRAT5);
 document.getElementById('strat6').innerHTML = boxes(STRAT6);
 document.getElementById('strat7').innerHTML = boxes(STRAT7);
 document.getElementById('prep').innerHTML = boxes(PREP);
-const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
+const sched = L => L.map(([tm,id,t,sm]) => `<li class="${['f7','f13','f18','a7'].includes(id)?'key-ev':''}"><div class="tm">${tm}</div><div>${chk(id,t,sm)}</div></li>`).join('');
 document.getElementById('fri').innerHTML = sched(FRI);
 document.getElementById('sat').innerHTML = sched(SAT);
 
