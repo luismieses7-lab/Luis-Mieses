@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de mejora</title>
+<meta name="claude:search" content="Plan de entrenamiento de 8 semanas para CrossFit y carreras híbridas tipo Hyrox: barras de minutos por semana, sesiones por día para marcar como hechas y una tabla de pruebas donde se anota la marca inicial y la final. Funciona como calendario o diario de entrenamiento, en naranja con acentos azul piscina.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100d);--ink:light-dark(#1b1410,#f5ede6);--mut:light-dark(#6b5f57,#b3a79e);--line:light-dark(#eadfd6,#3a2f28);--panel:light-dark(#fff4ec,#1f1813);--or:#ff5a00;--or2:light-dark(#b83f00,#ff8a45);--pool:light-dark(#00739f,#3fb8ea);--ok:light-dark(#0b7a42,#3ed08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.5vw,40px)}
+p{margin:.4rem 0 0;max-width:68ch}
+.band{padding-block:clamp(26px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--or);color:#1b0d03;padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.hero h1{font-size:clamp(40px,7vw,52px)}
+.hero p{font-weight:600}
+#weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end;height:clamp(210px,34vw,280px);margin-top:22px}
+#weeks button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;border:0;background:none;color:inherit;font:600 14px Barlow,sans-serif;padding:0;cursor:pointer}
+#weeks .col{position:relative;background:#c74400;border-radius:8px 8px 0 0;overflow:hidden;display:block}
+#weeks .col i{position:absolute;inset:auto 0 0 0;background:#1b0d03;transition:height .3s}
+#weeks .min{font:800 clamp(18px,3vw,26px) "Barlow Condensed",sans-serif}
+#weeks .nm{border-radius:6px;padding:6px 0}
+#weeks [aria-pressed=true] .nm{background:#1b0d03;color:#fff}
+.hint{font-size:14px;margin-top:10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
+.mut{color:var(--mut)}
+#days{list-style:none;margin:18px 0 0;padding:0}
+#days li{border-top:1px solid var(--line)}
+#days li.today{background:var(--panel);box-shadow:0 0 0 1px var(--or);border-radius:10px}
+#days label{display:grid;grid-template-columns:4.6em minmax(0,1fr) 28px;gap:14px;padding:14px 10px;cursor:pointer}
+#days .d{font:800 24px/1.05 "Barlow Condensed",sans-serif}
+#days .d small{display:block;font:500 14px Barlow,sans-serif;color:var(--mut);margin-top:3px}
+#days b{font-size:18px}
+#days .mi{color:var(--or2);font-weight:600;white-space:nowrap}
+#days .sw{color:var(--pool)}
+#days ul{margin:4px 0 0;padding-left:1.1em}
+#days input{width:26px;height:26px;margin:0;accent-color:var(--ok)}
+#days .done b{text-decoration:line-through;text-decoration-color:var(--ok)}
+.alt{background:var(--panel)}
+.tests{display:grid;gap:0;margin-top:16px}
+.t{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.t small{display:block;color:var(--mut);font-size:14px}
+.t label{font-size:13px;color:var(--mut)}
+.t input{display:block;width:100%;height:44px;margin-top:2px;padding:0 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif}
+.goal{color:var(--ok);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:16px}
+.cols h3{font-size:26px;color:var(--or2);margin-bottom:6px}
+.cols ul,.cols ol{margin:0;padding-left:1.2em}.cols li{margin-bottom:6px}
+.mix{margin:16px 0}.mix>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}.mix b{font:800 22px/1.15 "Barlow Condensed",sans-serif;color:var(--or2)}
+#sync{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.t{grid-template-columns:repeat(2,minmax(0,1fr))}.t>div{grid-column:1/-1}}
+@media(max-width:480px){#days label{grid-template-columns:3.6em minmax(0,1fr) 28px;gap:10px;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>Plan de mejora, 8 semanas</h1>
+<p>Correr más parejo y cerrar tus cuatro huecos: nado, trepa, bar muscle-up y handstand. Del 28 de diciembre al 21 de febrero.</p>
+<div id="weeks" role="group" aria-label="Elegir semana"></div>
+<p class="hint">Minutos de entrenamiento por semana. Lo oscuro es lo que ya marcaste. Toca una semana para verla.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+<div class="head"><div><h2 id="wt"></h2><p id="wd" class="mut"></p></div><div class="big" style="font-size:30px" id="wp"></div></div>
+<ul id="days"></ul>
+<p id="sync">Cargando tus marcas…</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Cómo mezclarlo con tu CrossFit</h2>
+<p>Dos clases del box por semana son la base de fuerza. El plan pone lo que la clase no te da: carrera, nado y técnica.</p>
+<div class="mix">
+<div><b>Lunes</b><span><strong>Clase de CrossFit.</strong> Llega antes y haz 12 min de bar muscle-up. Si la clase trae barra pesada, esa reemplaza el clean y la sentadilla del plan.</span></div>
+<div><b>Martes</b><span><strong>Sin clase.</strong> Series de carrera y handstand.</span></div>
+<div><b>Miércoles</b><span><strong>Sin clase.</strong> Nado. Es tu día sin impacto.</span></div>
+<div><b>Jueves</b><span><strong>Clase de CrossFit.</strong> Haz las trepas primero, 15 min. Si el WOD ya trae mucha barra o pull-ups, deja solo la mitad.</span></div>
+<div><b>Viernes</b><span><strong>Descanso.</strong></span></div>
+<div><b>Sábado</b><span><strong>Clase de Hyrox o el híbrido del plan,</strong> uno de los dos.</span></div>
+<div><b>Domingo</b><span><strong>Sin clase.</strong> Carrera suave.</span></div>
+</div>
+<p><strong>Si el lunes la clase carga mucho las piernas,</strong> cambia el nado al martes y las series al miércoles. <strong>Si quieres una tercera clase,</strong> quita el híbrido del sábado, no el descanso del viernes.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Pruebas: dónde partes y dónde llegas</h2>
+<p>Anota la marca inicial en la semana 1 o 2 y la final cuando el plan la repite. Se guarda solo.</p>
+<div class="tests" id="tests"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Cómo usarlo</h2>
+<div class="cols">
+<div><h3>Ritmos y pulso</h3><ul>
+<li><strong>Suave:</strong> menos de 138 de pulso y puedes conversar. Si tienes que ir a 7:00 /km, está bien.</li>
+<li><strong>Series:</strong> el ritmo escrito es el tope. La última debe salir igual que la primera.</li>
+<li><strong>Fuerza:</strong> termina cada serie con 2 o 3 repeticiones de reserva.</li>
+<li><strong>Técnica:</strong> para antes de fallar. Las repeticiones feas no cuentan.</li></ul></div>
+<div><h3>Cuándo bajar</h3><ul>
+<li><strong>Pulso en reposo 5 o más sobre tu normal</strong> (unos 60): cambia la sesión por 30 min suaves.</li>
+<li><strong>Menos de 6 horas de sueño:</strong> no hagas series ni barra pesada.</li>
+<li><strong>Dolor en una articulación o tendón:</strong> salta ese movimiento. Si sigue una semana, consulta a un kinesiólogo.</li>
+<li><strong>Manos abiertas:</strong> cambia trepa y barra por remo con agarre firme.</li></ul></div>
+<div><h3>Si no alcanzas todo</h3><ol>
+<li>Series de carrera del martes</li>
+<li>Híbrido del sábado</li>
+<li>Nado del miércoles</li>
+<li>Trepa del jueves</li>
+<li>Barra del lunes</li>
+<li>Carrera larga del domingo</li></ol>
+<p>No recuperes dos sesiones el mismo día.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Comer para este volumen</h2>
+<div class="cols">
+<div><h3>Cada día</h3><p>Entre 145 y 175 g de proteína, repartidos en 4 comidas. Es cerca de 1,6 a 2 g por kilo con tus 89 kg.</p></div>
+<div><h3>Martes, sábado y domingo</h3><p>Más arroz, pasta, papa o pan en la comida anterior. Come completo 3 h antes y un plátano 1 h antes.</p></div>
+<div><h3>Más de 75 minutos</h3><p>Lleva agua con electrolitos y un gel. Aprovecha para practicar lo mismo que harás en carrera.</p></div>
+</div></div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Semana: [tema, objetivo, [[día 0=lunes, título, minutos, [detalle], 'sw' si es nado]]]
+const W=[
+['Recuperar y medir','Soltar las piernas de la carrera y anotar tus marcas iniciales.',[
+ [0,'Técnica sin cargar piernas',50,['10 min de bici o remo suave y movilidad de hombro','Bar muscle-up: 6 series de 2, 90 s de descanso','Pull-ups estrictos 4×5 y press con mancuernas 4×8, con reserva','Parada contra la pared 5×30 s','10 min de bici suave, pulso menor a 138']],
+ [1,'Suelta',25,['Caminata o bici suave','10 min de movilidad de cadera, tobillo y hombro']],
+ [2,'Trote suave',30,['Pulso menor a 138','Si amaneces cargado, camina']],
+ [5,'Pruebas de gimnasia',50,['Bar muscle-ups seguidos, máximo limpio','Handstand walk, distancia máxima en 3 intentos','HSPU seguidos','Trepas en 5 min. Descansa 5 min entre pruebas']],
+ [6,'Prueba de nado y trote',55,['200 m de calentamiento y 100 m crol a tope, con tiempo','Más tarde, 30 min de trote suave'],'sw']]],
+['Base 1','Volver al ritmo sin exprimirse.',[
+ [0,'Clean y bar muscle-up',65,['Clean 5×3 a 90 kg','Back squat 4×6 con reserva','Bar muscle-up: 8 series de 2, 1 min de descanso']],
+ [1,'Series cortas y handstand',55,['6×400 m en 1:52–1:56, 90 s de descanso','Parada contra la pared 6×30 s','HSPU 5×4']],
+ [2,'Nado: técnica',45,['8×50 m con 30 s de descanso','Exhala siempre bajo el agua y prueba respirar cada 3 brazadas','4×25 m solo piernas'],'sw'],
+ [3,'Trepa y agarre',60,['8 trepas, una por minuto, con foco en la traba de pies','Pull-ups estrictos 4×6','Farmers 5×40 m pesado','Colgado de la barra 4×30 s']],
+ [5,'Híbrido, 3 rondas',55,['800 m a 5:10 /km + ski 500 m','800 m + 20 m burpee broad jump','800 m + 30 wall balls. Sin pausa']],
+ [6,'Carrera larga suave',55,['Pulso menor a 138 todo el tiempo']]]],
+['Base 2','Un poco más de todo, mismo control.',[
+ [0,'Clean y bar muscle-up',65,['Clean 5×2 a 97,5 kg','Back squat 4×5 con reserva','Bar muscle-up: 8 min, 2 o 3 cada minuto']],
+ [1,'5×800 m y handstand',60,['5×800 m en 4:00, 2 min de descanso','Handstand walk 8×5 m','HSPU 5×5']],
+ [2,'Nado: aguante',45,['6×75 m con 30 s de descanso','6×25 m rápido con 30 s'],'sw'],
+ [3,'Trepa y agarre',60,['10 trepas, una por minuto','Pull-ups estrictos 5×6','Farmers 6×40 m pesado','Colgado de la barra 4×40 s']],
+ [5,'Híbrido, 4 rondas',65,['800 m a 5:10 /km antes de cada estación','Ski 500 m, sled push 2 pasadas, remo 500 m, 40 wall balls']],
+ [6,'Carrera larga suave',65,['Pulso menor a 138. Los últimos 10 min pueden subir a 145']]]],
+['Base 3','La semana más cargada del primer bloque.',[
+ [0,'Clean y bar muscle-up',70,['Clean 5×2 a 105 kg','Back squat 5×4 con reserva','Bar muscle-up: 10 min, 3 cada minuto']],
+ [1,'4×1 km y handstand',60,['4×1 km en 5:00, 2:30 de descanso','Handstand walk 8×6 m','HSPU 6×5']],
+ [2,'Nado: 100 m repetidos',45,['5×100 m al mismo tiempo, 40 s de descanso','4×25 m rápido'],'sw'],
+ [3,'Trepa con fatiga',60,['5 rondas: 2 trepas + 10 cal de bici, 1 min de descanso','Remo con barra 4×8','Colgado de la barra 4×45 s']],
+ [5,'Híbrido, 5 rondas',75,['800 m a 5:10 /km antes de cada estación','Ski 700 m, sled pull 2 pasadas, 40 m burpee broad jump, remo 700 m, 40 m de lunges']],
+ [6,'Carrera larga suave',75,['Pulso menor a 138. Practica electrolitos y gel']]]],
+['Descarga','Bajar el volumen para asimilar. No agregues nada.',[
+ [0,'Barra ligera y técnica',45,['Clean 3×2 a 85 kg','Bar muscle-up 5×2, muy limpios']],
+ [1,'Trote con cambios',35,['25 min suaves + 6 aceleraciones de 20 s','Handstand walk 4×5 m, HSPU 3×5']],
+ [2,'Nado suave',30,['6×50 m relajado, largo y sin apuro'],'sw'],
+ [3,'Trepa técnica',35,['5 trepas con descanso completo','Movilidad de hombro 10 min']],
+ [6,'Trote suave',45,['Pulso menor a 138']]]],
+['Específico 1','Más parecido a competir.',[
+ [0,'Clean y bar muscle-up',65,['Clean 5×1 a 110 kg','Front squat 4×4 con reserva','Bar muscle-up 5×4, 90 s de descanso']],
+ [1,'6×800 m y handstand',65,['6×800 m en 3:52–4:00, 2 min de descanso','Handstand walk 6×10 m','HSPU 5×7']],
+ [2,'Nado: 6×100 m',50,['6×100 m con 30 s de descanso','Sal del agua y haz 10 air squats entre series'],'sw'],
+ [3,'Trepa en pares',60,['6×2 trepas, 90 s de descanso','Pull-ups estrictos 5×7','Farmers 4×60 m pesado']],
+ [5,'Híbrido, 6 rondas',80,['800 m a 5:05–5:10 /km antes de cada estación','Ski, sled push, sled pull, burpee broad jump, remo y farmers','Volumen de carrera en dupla: tu parte solamente']],
+ [6,'Carrera larga suave',70,['Pulso menor a 138']]]],
+['Específico 2','El pico del plan: aquí se simula.',[
+ [0,'Clean y bar muscle-up',60,['Clean 4×1 a 115 kg','Front squat 3×3 con reserva','30 bar muscle-ups por tiempo, en series cortas']],
+ [1,'3×1.600 m y handstand',65,['3×1.600 m en 8:15, 3 min de descanso','Handstand walk 5×12 m','HSPU 6×7']],
+ [2,'Nado con piernas cansadas',45,['3 rondas: 30 air squats + 100 m de nado, 2 min de descanso','200 m suaves'],'sw'],
+ [3,'Trepas por tiempo',50,['12 trepas por tiempo, de a una','Colgado de la barra 3×45 s']],
+ [5,'Simulación mini Hyrox en dupla',65,['El mismo formato del 19 de diciembre: 8×400 m y 8 estaciones','Primeros dos tramos a 4:45 /km, no más rápido','Marca cada cambio en el reloj']],
+ [6,'Trote suave',50,['Pulso menor a 138, recuperando']]]],
+['Afinar y volver a medir','Llegar fresco a las pruebas y comparar.',[
+ [0,'Barra ligera',40,['Clean 3×1 a 90 kg, rápido','Bar muscle-ups seguidos, máximo limpio']],
+ [1,'Pruebas de handstand',40,['Handstand walk, distancia máxima','HSPU seguidos','20 min de trote suave']],
+ [2,'Pruebas de nado',45,['100 m crol a tope','Descansa 10 min y haz la prueba mixta de nado'],'sw'],
+ [3,'Prueba de trepa',35,['Trepas en 5 min','Movilidad 10 min']],
+ [5,'Prueba de 5 km',45,['10 min de calentamiento','Primer km a 5:15 y de ahí a más','10 min suaves']],
+ [6,'Suelta y revisión',30,['Caminata o bici suave','Compara tus marcas y define el próximo bloque']]]]
+];
+const T=[
+['km5','5 km corriendo','Estimado hoy: unos 27:00, según tu media de 2 h 4 min','','Bajar de 26:00'],
+['mini','Mini Hyrox en dupla','8×400 m y 8 estaciones, 19 de diciembre','37:05','Bajar de 35:30'],
+['mix','Prueba mixta de nado','50 air squats, 100 m, 40 lunges, 100 m','7:10','Bajar de 6:40'],
+['n100','100 m crol','Con tiempo, saliendo desde el borde','','10 s menos'],
+['rope','Trepas en 5 min','Una a la vez, bajando con control','','3 más'],
+['bmu','Bar muscle-ups seguidos','Sin soltar la barra','','3 más'],
+['hsw','Handstand walk','Metros sin caer, mejor de 3','','5 m más'],
+['hspu','HSPU seguidos','Con el mismo estilo las dos veces','','5 más']];
+const D=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const day=(w,d)=>new Date(2026,11,28+w*7+d),fd=x=>x.getDate()+' '+M[x.getMonth()];
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let cur=Math.min(7,Math.max(0,Math.floor(Math.round((t0-day(0,0))/864e5)/7)));
+let S={c:{},t:{}},db=null;
+try{const x=JSON.parse(localStorage.getItem('mejora')||'{}');S={c:x.c||{},t:x.t||{}}}catch(e){}
+const keep=()=>{try{localStorage.setItem('mejora',JSON.stringify(S))}catch(e){}};
+const id=(w,d)=>'w'+(w+1)+'d'+d,tot=w=>W[w][2].reduce((a,s)=>a+s[2],0),done=w=>W[w][2].reduce((a,s)=>a+(S.c[id(w,s[0])]?s[2]:0),0);
+const MAX=Math.max(...W.map((_,i)=>tot(i)));
+const hm=m=>Math.floor(m/60)+' h'+(m%60?' '+m%60:'');
+$('weeks').innerHTML=W.map((w,i)=>`<button type="button" id="wk${i}" aria-label="Semana ${i+1}, ${esc(w[0])}, ${tot(i)} minutos"><span class="min">${tot(i)}</span><span class="col" style="height:${tot(i)/MAX*70}%"><i></i></span><span class="nm">S${i+1}</span></button>`).join('');
+const marks=()=>{
+ W.forEach((w,i)=>{const b=$('wk'+i);b.setAttribute('aria-pressed',i===cur);b.querySelector('i').style.height=done(i)/tot(i)*100+'%'});
+ const n=W[cur][2].filter(s=>S.c[id(cur,s[0])]).length;$('wp').textContent=n+' de '+W[cur][2].length+' hechas';
+ document.querySelectorAll('#days input').forEach(e=>{e.checked=!!S.c[e.dataset.k];e.closest('li').classList.toggle('done',e.checked)});
+};
+const week=()=>{
+ const [a,b,s]=W[cur];$('wt').textContent='Semana '+(cur+1)+': '+a;
+ $('wd').textContent=fd(day(cur,0))+' al '+fd(day(cur,6))+', '+hm(tot(cur))+' en total. '+b;
+ $('days').innerHTML=D.map((n,d)=>{const x=s.find(y=>y[0]===d),dt=day(cur,d),td=+dt===+t0?' class="today"':'';
+  const h=`<span class="d">${n}<small>${fd(dt)}</small></span>`;
+  return x?`<li${td}><label>${h}<span><b class="${x[4]||''}">${esc(x[1])}</b> <span class="mi">${x[2]} min</span><ul>${x[3].map(l=>`<li style="border:0">${esc(l)}</li>`).join('')}</ul></span><input type="checkbox" id="c-${id(cur,d)}" data-k="${id(cur,d)}" aria-label="Hecho: ${esc(x[1])}"></label></li>`
+  :`<li${td}><label style="cursor:default">${h}<span class="mut">Descanso</span></label></li>`}).join('');
+ marks();
+};
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.id.slice(2);week()}});
+const bad=()=>{$('sync').textContent='No se pudo guardar en la nube. Queda guardado en este dispositivo.'};
+$('days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.c[k]=e.target.checked;keep();marks();if(db)db.doc('checks/'+k).set({done:e.target.checked,at:Date.now()}).catch(bad)});
+$('tests').innerHTML=T.map(([k,n,s,v,g])=>`<div class="t"><div><b>${esc(n)}</b><small>${esc(s)}</small></div><label>Inicial<input id="t-${k}-a" data-k="${k}" data-f="a" maxlength="20" autocomplete="off" placeholder="${v||'Sin anotar'}"></label><label>Final<input id="t-${k}-b" data-k="${k}" data-f="b" maxlength="20" autocomplete="off" placeholder="Sin anotar"></label><span class="goal">${esc(g)}</span></div>`).join('');
+const base=Object.fromEntries(T.map(t=>[t[0],t[3]]));
+const vals=()=>document.querySelectorAll('#tests input').forEach(e=>{if(e!==document.activeElement){const r=S.t[e.dataset.k]||{};e.value=r[e.dataset.f]??(e.dataset.f==='a'?base[e.dataset.k]:'')}});
+const tm={};
+$('tests').addEventListener('input',e=>{const {k,f}=e.target.dataset;S.t[k]={a:base[k],b:'',...S.t[k],[f]:e.target.value};keep();clearTimeout(tm[k]);
+ tm[k]=setTimeout(()=>{delete tm[k];if(db)db.doc('tests/'+k).set({a:S.t[k].a,b:S.t[k].b,at:Date.now()}).catch(bad)},600)});
+week();vals();
+(async()=>{
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){$('sync').textContent='Tus marcas se guardan en este dispositivo.';return}
+ const w=setTimeout(()=>{$('sync').textContent='Sin conexión por ahora. Tus marcas siguen en este dispositivo.'},10000);
+ const err=()=>{clearTimeout(w);$('sync').textContent='Tus marcas se guardan en este dispositivo.'};
+ db.collection('checks').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(w);$('sync').textContent='Tus marcas se guardan y se ven en todos tus dispositivos.'}
+  s.docs.forEach(d=>{S.c[d.id]=!!d.data().done});keep();marks()},err);
+ db.collection('tests').onSnapshot(s=>{s.docs.forEach(d=>{if(!tm[d.id]){const v=d.data();S.t[d.id]={a:String(v.a??''),b:String(v.b??'')}}});keep();vals()},err);
+})();
+}
+</script>
+</body>
+</html>
