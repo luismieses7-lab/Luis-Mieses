@@ -216,7 +216,7 @@ const open=(x,m,id)=>{food=x;pe=id||null;$('pk-n').textContent=x.n;
  $('i-u').innerHTML=[['gramos',1],...x.u].map(([n,g])=>`<option value="${g}|${esc(n)}">${esc(n)}${g===1?'':' ('+f1(g)+' g)'}</option>`).join('');
  const i=m?[...$('i-u').options].findIndex(o=>o.value.split('|')[1]===m.u):x.u.length?1:0;$('i-u').selectedIndex=Math.max(0,i);
  $('i-q').value=m?String(m.q).replace('.',','):'';$('pk-ok').textContent=id?'Guardar cambio':'Agregar';
- $('pk-s').textContent='';const src=['','Fuente: USDA FoodData Central.','Fuente: Open Food Facts, según el envase.',x.by?'Encontrado en internet: '+x.by+'. ':'Encontrado en internet. '][x.src];$('pk-s').append(src);
+ $('pk-s').textContent='';const src=['','Fuente: USDA FoodData Central.','Fuente: Open Food Facts, según el envase.',x.by==='etiqueta'?'Fuente: etiqueta del envase.':x.by?'Encontrado en internet: '+x.by+'. ':'Encontrado en internet. '][x.src];$('pk-s').append(src);
  if(/^https:\/\//.test(x.url||'')){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Ver la fuente';a.style.color='inherit';$('pk-s').append(a)}
  $('pk').hidden=false;find();prev();$('i-q').focus();$('i-q').select()};
 const shut=()=>{$('pk').hidden=true;food=pe=null;find()};
