@@ -18,9 +18,9 @@ p{margin:.4rem 0 0;max-width:68ch}
 .band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1000px;margin:0 auto}
 .top{background:var(--top);color:var(--topink);padding-top:calc(env(safe-area-inset-top,0px) + 1.4rem)}
-button,input{font:600 16px Barlow,sans-serif;color:inherit}
+button,input,select{font:600 16px Barlow,sans-serif;color:inherit}
 button{min-height:44px;border:1px solid currentColor;border-radius:9px;background:none;padding:0 14px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .bar1{display:flex;align-items:center;gap:8px;margin-top:12px}
 .bar1 .big{flex:1;font-size:26px;text-align:center}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
@@ -46,7 +46,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 form .w{grid-column:1/-1}
 label{font-size:14px;color:var(--mut)}
-input{display:block;width:100%;height:44px;margin-top:2px;padding:0 10px;border:1px solid var(--mut);border-radius:9px;background:var(--bg);color:var(--ink)}
+input,select{display:block;width:100%;height:44px;margin-top:2px;padding:0 10px;border:1px solid var(--mut);border-radius:9px;background:var(--bg);color:var(--ink)}
+#q{height:52px;font-size:18px}
+#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#res p{grid-column:1/-1;margin:0}
+#res button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:8px 12px;border-color:var(--line);background:var(--bg);line-height:1.25}
+#res small{font-weight:500;color:var(--mut);font-size:13px;flex:none;text-align:right}
+#web{margin-top:10px}[hidden]{display:none!important}
+#pk{background:var(--bg);border:2px solid var(--gr);border-radius:12px;padding:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#pk h3{margin:0;font-size:20px;line-height:1.2}#pk p{margin:0}#pk-v{font-weight:600}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}details+details{margin-top:8px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:1.2em;color:var(--gr)}details[open]>summary::before{content:"−"}
 .go{background:var(--gr);color:light-dark(#fff,#11160c);border-color:transparent}
 .alt{background:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
@@ -58,7 +67,7 @@ input{display:block;width:100%;height:44px;margin-top:2px;padding:0 10px;border:
 #wk div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px}
 #wk i{display:block;background:var(--gr);border-radius:6px 6px 0 0}
 #msg{min-height:1.5em;font-size:14px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.pz{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:repeat(2,minmax(0,1fr))}#menu div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:700px){#res{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.pz{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:repeat(2,minmax(0,1fr))}#menu div{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -78,16 +87,30 @@ input{display:block;width:100%;height:44px;margin-top:2px;padding:0 10px;border:
 
 <section class="band alt"><div class="wrap">
 <h2>Agregar</h2>
-<p>Toca una porción de tu pauta y se suma sola. Los valores son aproximados.</p>
-<div class="pz" id="pz"></div>
+<label for="q">Busca un alimento y pon cuánto comiste</label><input id="q" type="search" maxlength="60" autocomplete="off" placeholder="Pollo, arroz, yogur">
+<div id="res"></div>
+<button type="button" id="web" hidden></button>
+<p id="ws" class="mut" role="status"></p>
+<form id="pk" hidden autocomplete="off">
+<h3 class="w" id="pk-n"></h3>
+<label>Cantidad<input id="i-q" inputmode="decimal" maxlength="6" required></label>
+<label>Medida<select id="i-u"></select></label>
+<p class="w" id="pk-v"></p><p class="w mut" id="pk-s"></p>
+<div class="w row"><button class="go" id="pk-ok">Agregar</button><button type="button" id="pk-x">Cancelar</button></div>
+</form>
+<details><summary>Sumar porciones de tu pauta</summary>
+<p>Toca una porción y se suma sola. Los valores son aproximados.</p>
+<div class="pz" id="pz"></div></details>
+<details id="man"><summary>Escribir los valores a mano</summary>
 <form id="f" autocomplete="off">
-<label class="w">O escribe una comida<input id="i-n" maxlength="120" required placeholder="Pollo con arroz"></label>
+<label class="w">Nombre de la comida<input id="i-n" maxlength="120" required placeholder="Pollo con arroz"></label>
 <label>Calorías<input id="i-k" inputmode="decimal" maxlength="6" required></label>
 <label>Proteína g<input id="i-p" inputmode="decimal" maxlength="6"></label>
 <label>Carbos g<input id="i-c" inputmode="decimal" maxlength="6"></label>
 <label>Grasa g<input id="i-f" inputmode="decimal" maxlength="6"></label>
 <div class="w row"><button class="go" id="save">Agregar comida</button><button type="button" id="cancel" hidden>Cancelar cambio</button></div>
-</form>
+</form></details>
+<p class="mut" style="font-size:14px">Valores por 100 g de USDA FoodData Central y de Open Food Facts para productos chilenos. El peso de cada unidad, taza o palma es aproximado: pesar en gramos es más exacto.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -121,16 +144,18 @@ media:{n:'Carga media',s:'Nado, bici, carrera u open box',k:2382,p:146,c:285,f:7
 sin:{n:'Sin entreno',s:'Día de descanso',k:2200,p:139,c:255,f:68,w:3100,m:[['Desayuno','1 lácteo descremado, 2 cereal, 2 huevos y 1,5 porciones de frutos secos o palta'],['Almuerzo','200 g de carne magra o 3 porciones de legumbres, 300 a 320 g de cereal, 2 verduras y 2 frutas'],['Colación','1 lácteo descremado y 2 frutas o 2 compotas'],['Cena','200 g de carne magra, 100 a 170 g de cereal y 2 verduras']]}};
 // Porción: nombre, medida, kcal, proteína, carbohidratos, grasa
 const Z=[['Cereal','¾ taza de arroz o 2 panes de molde',140,3,30,1],['Carne magra','50 g, una palma',65,11,1,2],['Huevo','1 unidad',72,6,1,5],['Lácteo descremado','1 yogur o 1 taza de leche',70,7,10,0],['Fruta','1 unidad o ½ plátano',65,1,15,0],['Verdura','1 taza',30,2,5,0],['Palta o frutos secos','90 g de palta o 25 g de nueces',175,5,5,15],['Aceite','1 cucharadita',45,0,0,5]];
+// Alimento: nombre, sinónimos, kcal, proteína, carbohidratos y grasa por 100 g, fuente (1 USDA, 2 Open Food Facts), medidas en gramos
+const A=[["Huevo entero","huevos cocido duro pochado revuelto",155,12.6,1.1,10.6,1,[["huevo",50]]],["Huevo frito","huevos aceite",196,13.6,0.8,14.8,1,[["huevo",46]]],["Clara de huevo","claras",52,10.9,0.7,0.2,1,[["clara",33]]],["Pan de molde blanco","rebanada tostada",266,8.8,49.4,3.3,1,[["rebanada",30]]],["Pan de molde integral","rebanada tostada",252,12.4,42.7,3.5,1,[["rebanada",30]]],["Pan de molde Castaño multigrano","integral rebanada",257,11.9,42.5,5.1,2,[["rebanada",30]]],["Pan de molde Castaño linaza y chía","integral rebanada",249,12.6,37.5,4.6,2,[["rebanada",30]]],["Pan brioche","huevo hamburguesa bollo",287,9.5,47.8,6,1,[["unidad",60]]],["Marraqueta","pan frances batido baguette",272,10.8,51.9,2.4,1,[["media unidad",50],["unidad",100]]],["Pan pita","pan arabe",275,9.1,55.7,1.2,1,[["unidad",60]]],["Tortilla de trigo","fajita wrap taco",306,8.2,49.4,8,1,[["unidad mediana",45],["unidad XL",70]]],["Tortilla de maíz","taco",218,5.7,44.6,2.9,1,[["unidad",25]]],["Avena cruda","hojuelas oats",379,13.2,67.7,6.5,1,[["cucharada",10]]],["Granola","cereal",489,13.7,53.9,24.3,1,[["cucharada",12]]],["Hojuelas de maíz","corn flakes cereal desayuno",369,7.2,78.4,3,2,[["taza",30]]],["Arroz blanco cocido","",130,2.7,28.2,0.3,1,[["taza",158]]],["Arroz integral cocido","",123,2.7,25.6,1,1,[["taza",195]]],["Fideos cocidos","pasta tallarines espagueti macarrones",158,5.8,30.9,0.9,1,[["taza",140]]],["Papa cocida","papas hervida",86,1.7,20,0.1,1,[["unidad mediana",150]]],["Papa al horno","papas asada",93,2.5,21.1,0.1,1,[["unidad mediana",170]]],["Puré de papas casero","con leche y mantequilla",113,1.9,16.8,4.2,1,[["taza",210]]],["Papas fritas","",194,2.9,31.7,6.8,1,[["porción",100]]],["Camote cocido","batata",76,1.4,17.7,0.1,1,[["taza",200]]],["Quinoa cocida","quinua",120,4.4,21.3,1.9,1,[["taza",185]]],["Cuscús cocido","couscous",112,3.8,23.2,0.2,1,[["taza",157]]],["Choclo cocido","maiz",96,3.4,21,1.5,1,[["taza",160]]],["Plátano maduro al horno","tajadas platano macho",155,1.5,41.4,0.2,1,[["unidad",140]]],["Plátano verde frito","tostones patacones",309,1.5,49.2,11.8,1,[["tajada",20]]],["Lentejas cocidas","legumbres",116,9,20.1,0.4,1,[["taza",198]]],["Garbanzos cocidos","legumbres",164,8.9,27.4,2.6,1,[["taza",164]]],["Porotos negros cocidos","frijoles caraotas legumbres",132,8.9,23.7,0.5,1,[["taza",172]]],["Porotos cocidos","frijoles legumbres",143,9,26.2,0.7,1,[["taza",171]]],["Hummus","garbanzo",237,7.8,15,17.8,1,[["cucharada",15]]],["Pechuga de pollo cocida","plancha asada",165,31,0,3.6,1,[["palma",50],["pechuga",170]]],["Pollo, trutro sin piel","muslo cocido",179,24.8,0,8.2,1,[["palma",50]]],["Pollo asado con piel","rotiseria",239,27.3,0,13.6,1,[["presa",120]]],["Pechuga de pavo cocida","",136,29.5,0,2,1,[["palma",50]]],["Jamón de pavo","fiambre",109,21.8,3.5,0.8,1,[["lámina",20]]],["Jamón de cerdo","fiambre",164,16.6,3.6,8.8,1,[["lámina",20]]],["Carne molida 5% grasa","vacuno tartaro",164,25.8,0,5.9,1,[["palma",50]]],["Carne molida 10% grasa","vacuno",204,25.2,0,10.7,1,[["palma",50]]],["Bistec de vacuno magro","carne lomo asado plancha",183,30.6,0,5.8,1,[["palma",50]]],["Posta de vacuno cocida","carne asada mechada",175,29.9,0,5.3,1,[["palma",50]]],["Filete de vacuno","carne",206,29,0,9.1,1,[["palma",50]]],["Lomo de cerdo magro","chancho",143,26.2,0,3.5,1,[["palma",50]]],["Tocino cocido","panceta",468,33.9,1.7,35.1,1,[["tira",8]]],["Atún al agua","lata",86,19.4,0,1,1,[["lata escurrida",110]]],["Atún en aceite escurrido","lata",198,29.1,0,8.2,1,[["lata escurrida",110]]],["Jurel en conserva","lata pescado",156,23.2,0,6.3,1,[["media taza",95]]],["Salmón cocido","pescado horno plancha",206,22.1,0,12.3,1,[["filete",150]]],["Merluza cocida","pescado blanco",116,23.5,0,1.7,1,[["filete",120]]],["Tilapia cocida","pescado blanco",128,26.1,0,2.6,1,[["filete",120]]],["Reineta o pescado blanco","bacalao cocido",105,22.8,0,0.9,1,[["filete",120]]],["Camarones cocidos","mariscos",99,24,0.2,0.3,1,[["media taza",70]]],["Choritos cocidos","mejillones mariscos",172,23.8,7.4,4.5,1,[["media taza",75]]],["Tofu firme","",144,17.3,2.8,8.7,1,[["porción",100]]],["Leche descremada","lacteo",34,3.4,5,0.1,1,[["taza",200],["vaso",250]]],["Leche semidescremada","lacteo",50,3.3,4.8,2,1,[["taza",200],["vaso",250]]],["Leche entera","lacteo",61,3.1,4.8,3.2,1,[["taza",200],["vaso",250]]],["Protein Milk Soprole","leche proteica",55,6,4.9,1.3,2,[["vaso",250]]],["Yogur griego natural descremado","yogurt",59,10.2,3.6,0.4,1,[["pote",150]]],["Yogur griego natural entero","yogurt",97,9,4,5,1,[["pote",150]]],["Yogur Colun light","yogurt descremado",53,4.5,8.5,0.1,2,[["pote",120]]],["Yogur Colun Protein Plus","yogurt proteico proteina",87,9.5,10,1,2,[["pote",150]]],["Yogur Soprole Protein natural","yogurt proteico proteina",67.7,6.6,6.3,1.8,2,[["pote",155]]],["Yogur Soprole Protein frutilla","yogurt proteico proteina",68,6.6,6.3,1.8,2,[["pote",155]]],["Yogur batido Soprole vainilla","yogurt",84,3.1,12.9,2.2,2,[["pote",120]]],["Quesillo Colun","queso fresco",138,13,4.5,7.5,2,[["tajada",40]]],["Queso fresco","",299,18.1,3,23.8,1,[["tajada",40]]],["Queso gauda","gouda laminado amarillo",334,23,0,28,2,[["lámina",20]]],["Queso mantecoso","",366.7,24,0,30,2,[["lámina",25]]],["Queso parmesano","rallado",420,28.4,13.9,27.8,1,[["cucharada",5]]],["Mantequilla","",717,0.8,0.1,81.1,1,[["cucharadita",5]]],["Plátano","banana cambur",89,1.1,22.8,0.3,1,[["unidad",118]]],["Manzana","",52,0.3,13.8,0.2,1,[["unidad",180]]],["Naranja","",47,0.9,11.8,0.1,1,[["unidad",130]]],["Mandarina","clementina",53,0.8,13.3,0.3,1,[["unidad",88]]],["Pera","",57,0.4,15.2,0.1,1,[["unidad",178]]],["Durazno","melocoton",39,0.9,9.5,0.2,1,[["unidad",150]]],["Ciruela","",46,0.7,11.4,0.3,1,[["unidad",66]]],["Kiwi","",61,1.1,14.7,0.5,1,[["unidad",69]]],["Frutillas","fresas",32,0.7,7.7,0.3,1,[["taza",150]]],["Arándanos","berries",57,0.7,14.5,0.3,1,[["taza",148]]],["Frambuesas","berries",52,1.2,11.9,0.7,1,[["taza",123]]],["Cerezas","",63,1.1,16,0.2,1,[["unidad",8]]],["Uvas","",69,0.7,18.1,0.2,1,[["unidad",5]]],["Sandía","patilla",30,0.6,7.5,0.1,1,[["taza",152]]],["Melón","",34,0.8,8.2,0.2,1,[["taza",160]]],["Piña","",50,0.5,13.1,0.1,1,[["taza",165]]],["Mango","",60,0.8,15,0.4,1,[["taza",165]]],["Chirimoya","",75,1.6,17.7,0.7,1,[["taza",160]]],["Compota sin azúcar","pure de fruta manzana",42,0.2,11.3,0.1,1,[["pouch",90]]],["Dátiles","",277,1.8,75,0.1,1,[["unidad",24]]],["Pasas","",299,3.3,79.3,0.2,1,[["cucharada",10]]],["Palta","aguacate",160,2,8.5,14.7,1,[["cucharada",30],["media palta",70]]],["Almendras","frutos secos",579,21.1,21.6,49.9,1,[["unidad",1.2]]],["Nueces","frutos secos",654,15.2,13.7,65.2,1,[["unidad",5]]],["Maní","cacahuate frutos secos",587,24.4,21.3,49.7,1,[["puñado",30]]],["Castañas de cajú","frutos secos",553,18.2,30.2,43.9,1,[["unidad",1.5]]],["Pistachos","frutos secos",560,20.2,27.2,45.3,1,[["unidad",0.7]]],["Mantequilla de maní","crema",598,22.2,22.3,51.4,1,[["cucharada",16]]],["Chía","semillas",486,16.5,42.1,30.7,1,[["cucharadita",4]]],["Aceite de oliva","",884,0,0,100,1,[["cucharadita",4.5],["cucharada",13.5]]],["Aceite vegetal","maravilla canola",884,0,0,100,1,[["cucharadita",4.5],["cucharada",13.5]]],["Mayonesa","",680,1,0.6,74.8,1,[["cucharada",14]]],["Mayonesa light","",238,0.4,9.2,22.2,1,[["cucharada",15]]],["Aceitunas","",116,0.8,6,10.9,1,[["unidad",4]]],["Tomate","",18,0.9,3.9,0.2,1,[["unidad",123]]],["Lechuga","ensalada verduras",15,1.4,2.9,0.1,1,[["taza",36]]],["Brócoli cocido","verduras",35,2.4,7.2,0.4,1,[["taza",156]]],["Coliflor cocida","verduras",23,1.8,4.1,0.5,1,[["taza",124]]],["Zanahoria","verduras",41,0.9,9.6,0.2,1,[["unidad",61]]],["Espinaca","verduras",23,2.9,3.6,0.4,1,[["taza",30]]],["Pepino","verduras",15,0.7,3.6,0.1,1,[["taza",104]]],["Cebolla","verduras",40,1.1,9.3,0.1,1,[["unidad",110]]],["Pimentón rojo","pimiento verduras",26,1,6,0.3,1,[["unidad",119]]],["Champiñones","setas verduras",22,3.1,3.3,0.3,1,[["taza",70]]],["Zapallo cocido","calabaza verduras",40,0.9,10.5,0.1,1,[["taza",205]]],["Espárragos cocidos","verduras",22,2.4,4.1,0.2,1,[["unidad",15]]],["Betarraga cocida","remolacha verduras",44,1.7,10,0.2,1,[["taza",170]]],["Porotos verdes cocidos","vainitas verduras",35,1.9,7.9,0.3,1,[["taza",125]]],["Arvejas cocidas","guisantes verduras",84,5.4,15.6,0.2,1,[["taza",160]]],["Proteína en polvo whey","batido suero scoop",352,78.1,6.2,1.6,1,[["scoop",30]]],["Miel","",304,0.3,82.4,0,1,[["cucharadita",7],["cucharada",21]]],["Azúcar","",387,0,100,0,1,[["cucharadita",4]]],["Mermelada","",278,0.4,68.9,0.1,1,[["cucharadita",7]]],["Mermelada sin azúcar","light",132,0.3,53.4,0.3,1,[["cucharadita",7]]],["Manjar","dulce de leche",299,6.7,50,8,2,[["cucharadita",7]]],["Chocolate negro 70%","amargo cacao",598,7.8,45.9,42.6,1,[["cuadrado",10]]],["Helado de vainilla","",207,3.5,23.6,11,1,[["bola",66]]],["Galletas con chispas","chocolate",492,4.9,68.2,22.6,1,[["unidad",15]]],["Croissant","medialuna",406,8.2,45.8,21,1,[["unidad",57]]],["Pan de Pascua","navidad",336.2,5.4,58.5,8.2,2,[["rebanada",60]]],["Super 8","chocolate oblea",541,3.7,67.3,28.6,2,[["unidad",29]]],["Pizza de queso","",276,10.8,32.9,11.2,1,[["trozo",105]]],["Café solo","negro",2,0.3,0.2,0,1,[["taza",200]]],["Jugo de naranja natural","",45,0.7,10.4,0.2,1,[["vaso",250]]],["Vino tinto","alcohol",85,0.1,2.6,0,1,[["copa",150]]],["Cerveza","alcohol",43,0.5,3.5,0,1,[["lata",350]]]];
 const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return key(new Date(y,m-1,d+n))},dt=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0},fm=n=>Math.round(n).toLocaleString('es-CL'),f1=n=>n.toLocaleString('es-CL',{maximumFractionDigits:1});
 const fd=k=>dt(k).getDate()+' '+MN[dt(k).getMonth()];
-let cur=key(new Date()),edit=null,last=null,db=null,ready=false,M={},D={},W={};
-try{const x=JSON.parse(localStorage.getItem('comida')||'{}');M=x.M||{};D=x.D||{};W=x.W||{}}catch(e){}
-const keep=()=>{try{localStorage.setItem('comida',JSON.stringify({M,D,W}))}catch(e){}};
+let cur=key(new Date()),edit=null,last=null,db=null,ready=false,M={},D={},W={},C={};
+try{const x=JSON.parse(localStorage.getItem('comida')||'{}');M=x.M||{};D=x.D||{};W=x.W||{};C=x.C||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem('comida',JSON.stringify({M,D,W,C}))}catch(e){}};
 const say=(t,undo)=>{$('msg').textContent=t;if(undo){const b=document.createElement('button');b.type='button';b.textContent='Deshacer';b.style.marginLeft='10px';b.onclick=()=>{put('meals',last.id,last.v);say('Recuperada.')};$('msg').append(b)}};
-const store={meals:M,days:D,weights:W};
+const store={meals:M,days:D,weights:W,foods:C};
 const put=(c,id,v)=>{store[c][id]=v;keep();draw();if(db)db.doc(c+'/'+id).set(v).catch(()=>say('No se guardó en la nube. Queda en este dispositivo.'))};
 const del=id=>{last={id,v:M[id]};delete M[id];keep();draw();if(db)db.doc('meals/'+id).delete().catch(()=>say('No se pudo borrar en la nube.'));say('Comida borrada.',1)};
 const day=k=>({type:'media',ml:0,cr:[false,false],...(D[k]||{})});
@@ -142,6 +167,7 @@ const draw=()=>{
  for(const b of $('seg').children)b.setAttribute('aria-pressed',P[b.dataset.t]===t);
  $('macros').innerHTML=[['k','Calorías','kcal'],['p','Proteína','g'],['c','Carbohidratos','g'],['f','Grasa','g']].map(([m,n,u])=>{const l=t[m]-s[m];return `<div class="r ${m} ${s[m]>t[m]*1.05?'over':''}"><span>${n}<br><strong>${l>=0?'Faltan '+fm(l):'Te pasaste por '+fm(-l)} ${u}</strong></span><span class="n">${fm(s[m])} <small>de ${fm(t[m])}</small></span><span class="t"><i style="width:${Math.min(100,s[m]/t[m]*100)}%"></i></span></div>`}).join('');
  $('list').innerHTML=of(cur).map(([id,m])=>`<li><span><b>${esc(m.name)}</b><small>${fm(num(m.k))} kcal, ${fm(num(m.p))} g proteína, ${fm(num(m.c))} g carbos, ${fm(num(m.f))} g grasa</small></span><span><button type="button" data-e="${esc(id)}">Editar</button><button type="button" data-d="${esc(id)}">Borrar</button></span></li>`).join('')||'<li class="mut">Todavía no hay comidas en este día.</li>';
+ if(!$('q').value)find();
  $('wt').textContent=f1(d.ml/1000)+' de '+f1(t.w/1000)+' litros'+(t.w>3100?', con 1 litro por el entrenamiento.':'.');
  [0,1].forEach(i=>$('cr'+i).setAttribute('aria-pressed',!!(d.cr||[])[i]));
  $('mt').textContent='Tu pauta: '+t.n.toLowerCase();$('mw').textContent=t.s+'. Las cantidades de cereal son ya cocidas.';
@@ -156,27 +182,69 @@ $('pz').innerHTML=Z.map((z,i)=>`<button type="button" data-i="${i}">${z[0]}<smal
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const setd=o=>put('days',cur,{...day(cur),...o});
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)setd({type:b.dataset.t})};
-const move=n=>{cur=add(cur,n);stop();draw()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>{if(cur<key(new Date()))move(1)};
+const move=n=>{cur=add(cur,n);stop();shut();draw()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>{if(cur<key(new Date()))move(1)};
 $('pz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=Z[b.dataset.i];
  const same=of(cur).find(([,m])=>m.z===z[0]);const q=(same?num(same[1].q):0)+1;
  put('meals',same?same[0]:nid(),{date:cur,name:z[0]+(q>1?' × '+q:''),z:z[0],q,k:z[2]*q,p:z[3]*q,c:z[4]*q,f:z[5]*q,at:same?same[1].at:Date.now()});say(z[0]+' sumado: '+q+(q>1?' porciones.':' porción.'))};
-const F=['n','k','p','c','f'];
+const nm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const all=()=>[...Object.entries(C).map(([id,x])=>({id,n:String(x.n),y:'',k:num(x.k),p:num(x.p),c:num(x.c),f:num(x.f),src:3,url:x.url,by:x.by,u:x.u&&num(x.ug)?[[String(x.u),num(x.ug)]]:[]})),...A.map(a=>({id:'t:'+a[0],n:a[0],y:a[1],k:a[2],p:a[3],c:a[4],f:a[5],src:a[6],u:a[7]}))];
+const used=()=>{const o={};for(const m of Object.values(M))if(m.fid){const x=o[m.fid]||(o[m.fid]={t:0,at:0});x.t++;if((m.at||0)>=x.at){x.at=m.at||0;x.m=m}}return o};
+let sample=null,food=null,pe=null,busy=null;
+const pl=(u,q)=>q>1?u.split(' ').map(w=>w==='XL'||w==='gramos'?w:w==='scoop'?'scoops':/[aeiouáéó]$/.test(w)?w+'s':/ón$/.test(w)?w.slice(0,-2)+'ones':/s$/.test(w)?w:w+'es').join(' '):u;
+const qtx=m=>f1(num(m.q))+(m.u==='gramos'?' g':' '+pl(String(m.u),num(m.q)));
+const find=()=>{
+ if(food){$('res').innerHTML='';$('web').hidden=true;return}
+ const q=nm($('q').value).trim(),us=used(),L=all();let h='',r;
+ if(!q){r=L.filter(x=>us[x.id]).sort((a,b)=>us[b.id].t-us[a.id].t||us[b.id].at-us[a.id].at).slice(0,8);if(r.length)h='<p><strong>Lo que más comes</strong></p>'}
+ else{const w=q.split(/\s+/);r=L.map(x=>{const n=nm(x.n),t=(n+' '+nm(x.y)).split(/[^a-z0-9%]+/);return w.every(a=>t.some(b=>b.startsWith(a)))?[x,(n===q?5:0)+(n.split(' ').some(b=>b.startsWith(w[0]))?2:0)+Math.min(3,us[x.id]?.t||0)]:0}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,8).map(a=>a[0]);if(!r.length)h='<p>No está en la lista.'+(sample?'':' Escríbelo a mano más abajo o pídeselo a Claude en el chat.')+'</p>'}
+ $('res').innerHTML=h+r.map(x=>`<button type="button" data-id="${esc(x.id)}">${esc(x.n)}<small>${us[x.id]?'Última vez:<br>'+esc(qtx(us[x.id].m)):fm(x.k)+' kcal<br>por 100 g'}</small></button>`).join('');
+ $('web').hidden=!(sample&&q.length>2);if(!busy)$('web').textContent='Buscar “'+$('q').value.trim()+'” en internet';
+};
+const calc=()=>{const g=num($('i-q').value)*num($('i-u').value.split('|')[0]);return{g,k:food.k*g/100,p:food.p*g/100,c:food.c*g/100,f:food.f*g/100}};
+const prev=()=>{const v=calc();$('pk-v').textContent=v.g?fm(v.k)+' kcal, '+f1(v.p)+' g proteína, '+f1(v.c)+' g carbos, '+f1(v.f)+' g grasa ('+f1(v.g)+' g)':'Pon la cantidad.'};
+const open=(x,m,id)=>{food=x;pe=id||null;$('pk-n').textContent=x.n;
+ $('i-u').innerHTML=[['gramos',1],...x.u].map(([n,g])=>`<option value="${g}|${esc(n)}">${esc(n)}${g===1?'':' ('+f1(g)+' g)'}</option>`).join('');
+ const i=m?[...$('i-u').options].findIndex(o=>o.value.split('|')[1]===m.u):x.u.length?1:0;$('i-u').selectedIndex=Math.max(0,i);
+ $('i-q').value=m?String(m.q).replace('.',','):'';$('pk-ok').textContent=id?'Guardar cambio':'Agregar';
+ $('pk-s').textContent='';const src=['','Fuente: USDA FoodData Central.','Fuente: Open Food Facts, según el envase.',x.by?'Encontrado en internet: '+x.by+'. ':'Encontrado en internet. '][x.src];$('pk-s').append(src);
+ if(/^https:\/\//.test(x.url||'')){const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='Ver la fuente';a.style.color='inherit';$('pk-s').append(a)}
+ $('pk').hidden=false;find();prev();$('i-q').focus();$('i-q').select()};
+const shut=()=>{$('pk').hidden=true;food=pe=null;find()};
+$('q').oninput=()=>{shut();$('ws').textContent='';find()};
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('res').querySelector('button')?.click()}};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=all().find(a=>a.id===b.dataset.id);if(x)open(x,used()[x.id]?.m)};
+$('i-q').oninput=$('i-u').onchange=prev;$('pk-x').onclick=shut;
+$('pk').onsubmit=e=>{e.preventDefault();const v=calc();if(!v.g)return;const q=num($('i-q').value),u=$('i-u').value.split('|')[1],o=M[pe]||{};for(const x of 'kpcf')v[x]=Math.round(v[x]*10)/10;
+ const n=food.n;$('q').value='';put('meals',pe||nid(),{date:o.date||cur,at:o.at||Date.now(),name:n+', '+qtx({q,u}),fid:food.id,q,u,...v});$('ws').textContent=n+(pe?' actualizado.':' agregado.');shut();find()};
+$('web').onclick=async()=>{
+ if(busy){busy.abort();return}
+ const q=$('q').value.trim();if(!sample||!q)return;busy=new AbortController();$('web').textContent='Detener búsqueda';$('ws').textContent='Buscando la tabla nutricional en internet. Puede tardar un minuto.';
+ try{const v=await sample.json('Busca en internet la información nutricional por 100 g (tal como se come) de este alimento, consumido en Chile: '+JSON.stringify(q)+'. Prefiere la etiqueta del fabricante, un supermercado chileno o una tabla oficial. No inventes: si no encuentras datos fiables responde {"found":false}. Si los encuentras responde solo con JSON: {"found":true,"n":"nombre corto en español con la marca si corresponde","k":kcal,"p":proteína en g,"c":carbohidratos disponibles en g,"f":grasa total en g,"u":"unidad casera en singular, como unidad o pote","ug":gramos de esa unidad,"by":"nombre del sitio","url":"https de la página"}. Todos los números por 100 g salvo ug.',{webSearch:true,signal:busy.signal});
+  const n=x=>typeof x==='number'&&isFinite(x)&&x>=0;
+  if(!v||!v.found||!v.n||![v.k,v.p,v.c,v.f].every(n)||v.k>900||v.p+v.c+v.f>105){$('ws').textContent='No encontré datos fiables de “'+q+'”. Prueba con la marca o anótalo a mano.';return}
+  const id=nid(),x={n:String(v.n).slice(0,80),k:v.k,p:v.p,c:v.c,f:v.f,u:v.u&&n(v.ug)&&v.ug>0?String(v.u).slice(0,30):'',ug:n(v.ug)?v.ug:0,by:String(v.by||'').slice(0,60),url:/^https:\/\//.test(v.url||'')?String(v.url).slice(0,500):'',at:Date.now()};
+  put('foods',id,x);$('ws').textContent='Guardado en tu lista. Revisa que '+fm(x.k)+' kcal y '+f1(x.p)+' g de proteína por 100 g coincidan con el envase.';open(all().find(a=>a.id===id));
+ }catch(e){const c=e?.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','web_search_unavailable'].includes(c)){sample=null;$('ws').textContent='La búsqueda en internet no está disponible aquí. Anótalo a mano o pídeselo a Claude en el chat.'}
+  else $('ws').textContent=c==='cancelled'?'Búsqueda detenida.':c==='rate_limited'?'Hay demasiadas búsquedas seguidas. Prueba más tarde.':'No se pudo buscar. Inténtalo de nuevo.'}
+ finally{busy=null;find()}
+};
+(async()=>{try{const x=await window.claude?.use?.('sample');if(x&&(await x.limits()).webSearch){sample=x;find()}}catch(e){}})();
 const stop=()=>{edit=null;$('save').textContent='Agregar comida';$('cancel').hidden=true;$('f').reset()};
 $('cancel').onclick=stop;
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)return del(b.dataset.d);const m=M[b.dataset.e];if(!m)return;edit=b.dataset.e;$('i-n').value=m.name;for(const x of 'kpcf')$('i-'+x).value=m[x]??'';$('save').textContent='Guardar cambio';$('cancel').hidden=false;$('i-n').focus()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)return del(b.dataset.d);const m=M[b.dataset.e];if(!m)return;const fx=m.fid&&all().find(a=>a.id===m.fid);if(fx)return open(fx,m,b.dataset.e);$('man').open=true;edit=b.dataset.e;$('i-n').value=m.name;for(const x of 'kpcf')$('i-'+x).value=m[x]??'';$('save').textContent='Guardar cambio';$('cancel').hidden=false;$('i-n').focus()};
 $('f').onsubmit=e=>{e.preventDefault();const o=M[edit]||{},v={date:o.date||cur,name:$('i-n').value.trim(),at:o.at||Date.now()};if(!v.name)return;for(const x of 'kpcf')v[x]=num($('i-'+x).value);put('meals',edit||nid(),v);say('Guardado.');stop()};
 $('g').onsubmit=e=>{e.preventDefault();const kg=num($('i-w').value);if(kg<40||kg>200){$('pw').textContent='Revisa el peso: debe ir en kilos.';return}put('weights',key(new Date()),{kg,cm:num($('i-z').value),at:Date.now()});$('g').reset()};
 $('w1').onclick=()=>setd({ml:day(cur).ml+250});$('w2').onclick=()=>setd({ml:day(cur).ml+500});$('w0').onclick=()=>setd({ml:Math.max(0,day(cur).ml-250)});
 [0,1].forEach(i=>$('cr'+i).onclick=()=>{const c=[...(day(cur).cr||[false,false])];c[i]=!c[i];setd({cr:c})});
 const hot=window.claude?.hot,IN=['i-n','i-k','i-p','i-c','i-f','i-w','i-z'];
 hot?.snapshot?.(()=>({cur,edit,v:IN.map(i=>$(i).value)}));
-const start=s=>{if(s?.cur){cur=s.cur;(s.v||[]).forEach((v,i)=>$(IN[i]).value=v);if(s.edit){edit=s.edit;$('save').textContent='Guardar cambio';$('cancel').hidden=false}}draw()};
+const start=s=>{if(s?.cur){cur=s.cur;(s.v||[]).forEach((v,i)=>$(IN[i]).value=v);if(s.edit){$('man').open=true;edit=s.edit;$('save').textContent='Guardar cambio';$('cancel').hidden=false}}draw()};
 draw();hot?.ready?hot.ready(start):start(hot?.data);
 (async()=>{
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
  if(!db){say('Se guarda en este dispositivo.');return}
  const w=setTimeout(()=>say('Sin conexión por ahora. Se guarda en este dispositivo.'),10000);
- for(const c of ['meals','days','weights'])db.collection(c).onSnapshot(s=>{
+ for(const c of ['meals','days','weights','foods'])db.collection(c).onSnapshot(s=>{
   const o=store[c];if(!s.metadata.fromCache){clearTimeout(w);if(!ready){ready=true;say('Se guarda y se ve en todos tus dispositivos.')}for(const k in o)delete o[k]}
   s.docs.forEach(d=>{o[d.id]=d.data()});keep();draw()},()=>{clearTimeout(w);say('Se guarda en este dispositivo.')});
 })();
